@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 
 import { Constellation } from "@/components/constellation";
 import { Reveal } from "@/components/reveal";
@@ -44,6 +44,15 @@ export function Contact() {
       <Reveal delay={150} className="mt-6">
         <SocialLinks />
       </Reveal>
+
+      <a
+        href="#/vault"
+        aria-label="Private documents (password required)"
+        title="Private"
+        className="mx-auto mt-8 flex w-fit rounded-full p-2 text-muted-foreground/60 transition-colors hover:bg-wave/40 hover:text-foreground"
+      >
+        <Lock aria-hidden className="size-4" />
+      </a>
     </footer>
   );
 }

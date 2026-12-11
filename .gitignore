@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# secret vault: plaintext + password never go in git
+private/
+src/assets/Job Requirements/

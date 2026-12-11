@@ -4,11 +4,12 @@ import path from "node:path";
 import { defineConfig } from "vite-plus";
 
 import { seo } from "./scripts/seo-plugin";
+import { vault } from "./scripts/vault-plugin";
 
 export default defineConfig({
   // GitHub Pages project site: https://zalven-official.github.io/zalven-official/
   base: process.env.GITHUB_ACTIONS ? "/zalven-official/" : "/",
-  plugins: [react(), tailwindcss(), seo()],
+  plugins: [react(), tailwindcss(), seo(), vault()],
   // the pdf-engine WebAssembly package must not be pre-bundled (it loads its .wasm next to itself)
   optimizeDeps: { exclude: ["@lands-horizon-corp/pdf-engine-wasm"] },
   resolve: {

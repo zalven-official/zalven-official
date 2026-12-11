@@ -32,6 +32,10 @@ jobs:
       - run: bun run typecheck
       - run: bunx vp lint
       - run: bunx vp build
+        env:
+          # secret page: encrypted at build time, plaintext never lives in the repo
+          VAULT_DATA: ${{ secrets.VAULT_DATA }}
+          VAULT_PASSWORD: ${{ secrets.VAULT_PASSWORD }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
