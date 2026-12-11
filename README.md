@@ -31,10 +31,10 @@
 <div align="center">
 
 | <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="GitHub stats" /> | <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="Most committed language" /> |
-|---|---|
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 | <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="Repositories per language" /> | <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="GitHub profile details" /> |
-|---|---|
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 <img src="asset/readme/gopher-landscape-animation.gif" alt="Go Gopher Animation" width="20%" height="auto" />
 
