@@ -7,6 +7,10 @@ export interface VaultFile {
 export interface VaultItem {
   label: string;
   icon?: string;
+  /** country code shown as a flag next to the value, e.g. "PH" */
+  flag?: string;
+  /** shown as a scannable QR code when the entry is opened */
+  qr?: string;
   value?: string;
   note?: string;
   /** shown after the number, e.g. "Mar 2030" */

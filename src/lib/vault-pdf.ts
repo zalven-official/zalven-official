@@ -24,6 +24,8 @@ const TEMPLATE = /* html */ `<!doctype html>
   .doc h3 { font-size: 10pt; margin: 0 0 4pt; color: #0b2433; }
   .doc img { margin: 0 0 6pt; }
   .cap { font-size: 7.5pt; color: #66788a; margin: 0 0 6pt; }
+  .qrs { display: flex; gap: 14pt; margin: 6pt 0 2pt; }
+  .qr { text-align: center; }
   .sign { margin-top: 18pt; }
   .sign p { margin: 0 0 4pt; }
 </style></head><body>
@@ -39,6 +41,7 @@ const TEMPLATE = /* html */ `<!doctype html>
     <span class="val">{{ it.value }}{% if it.expiry %} <span class="exp">· expiry: {{ it.expiry }}</span>{% endif %}{% if it.note %}<br><span class="note">{{ it.note }}</span>{% endif %}</span>
   </div>
   {% endfor %}
+  {% if s.qrs %}<div class="qrs">{% for q in s.qrs %}<div class="qr"><barcode value="{{ q.value }}" type="qr" width="80" /><div class="cap">{{ q.label }}</div></div>{% endfor %}</div>{% endif %}
   {% endfor %}
 
   <div class="sign">
@@ -116,11 +119,12 @@ export async function downloadVaultPdf(data: VaultData) {
             .filter((s) => s.items.some((i) => i.value || i.note))
             .map((s) => ({
               title: s.title,
+              qrs: s.items.filter((i) => i.qr).map((i) => ({ value: i.qr!, label: i.label })),
               items: s.items
                 .filter((i) => i.value || i.note)
                 .map((i) => ({
                   label: i.label,
-                  value: i.value ?? "",
+                  value: i.flag ? `(PH) ${i.value ?? ""}` : (i.value ?? ""),
                   expiry: i.expiry ?? "",
                   note: i.note ?? "",
                 })),

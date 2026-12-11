@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 
-import { VaultIcon } from "@/lib/vault-icons";
+import { CountryFlag, VaultIcon } from "@/lib/vault-icons";
 import { type VaultData, type VaultFile, type VaultItem, loadFile, unlock } from "@/lib/vault";
 
 const AUTO_LOCK_MS = 5 * 60_000;
@@ -66,17 +66,43 @@ function FileView({ file }: { file: VaultFile }) {
   );
 }
 
+/** Scannable QR code, drawn on a white tile so any camera can read it. */
+function QrCode({ value, label }: { value: string; label: string }) {
+  const [src, setSrc] = useState("");
+  useEffect(() => {
+    let dead = false;
+    void import("qrcode").then(({ default: QR }) =>
+      QR.toDataURL(value, { margin: 2, width: 320, errorCorrectionLevel: "M" }).then(
+        (u) => !dead && setSrc(u),
+      ),
+    );
+    return () => {
+      dead = true;
+    };
+  }, [value]);
+  return src ? (
+    <img src={src} alt={`${label} QR code`} className="size-40 rounded-lg bg-white p-1" />
+  ) : (
+    <div className="size-40 animate-pulse rounded-lg bg-wave/30" aria-hidden />
+  );
+}
+
 /** One entry: "Label — number (expiry)". Entries with files, links or notes open like a dropdown. */
 function VaultRow({ item: it }: { item: VaultItem }) {
   const [open, setOpen] = useState(false);
-  const expandable = Boolean(it.files?.length || it.links?.length || it.note);
+  const expandable = Boolean(it.files?.length || it.links?.length || it.note || it.qr);
   const expired = it.expiry?.toLowerCase().includes("expired");
   const head = (
     <span className="flex min-w-0 items-start gap-3">
       <VaultIcon name={it.icon} className="mt-0.5 size-5 shrink-0 text-white/80" />
       <span className="min-w-0 break-words">
         <span className="font-medium">{it.label}</span>
-        {it.value && <span className="font-mono text-sm text-muted-foreground"> — {it.value}</span>}
+        {it.value && (
+          <span className="font-mono text-sm text-muted-foreground">
+            {" "}
+            — {it.flag && <CountryFlag code={it.flag} />} {it.value}
+          </span>
+        )}
         {it.expiry && (
           <span className={`text-sm ${expired ? "text-red-400" : "text-emerald-400"}`}>
             {" "}
@@ -110,6 +136,7 @@ function VaultRow({ item: it }: { item: VaultItem }) {
         </summary>
         <div className="space-y-3 px-4 pb-4">
           {it.note && <p className="text-sm break-words text-muted-foreground">{it.note}</p>}
+          {open && it.qr && <QrCode value={it.qr} label={it.label} />}
           {/* scans are only fetched and decrypted once the entry is opened */}
           {open && it.files && (
             <div className="flex flex-wrap gap-3">
