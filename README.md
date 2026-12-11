@@ -1,7 +1,7 @@
 <!-- Profile Header -->
 <p align="center">
-  <a href="https://twitter.com/dayaoski">
-    <img src="https://raw.githubusercontent.com/zalven/zalven/main/photo-cover.png" alt="Zalven Dayao" width="100%" />
+  <a href="https://github.com/zalven-official">
+    <img src="asset/readme/photo-cover.png" alt="Zalven Dayao" width="100%" />
   </a>
 </p>
 
@@ -30,26 +30,16 @@
 
 <div align="center">
 
-| <img height="150em" src="https://github-readme-stats-sigma-five.vercel.app/api?username=zalven-official&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true"/> | <img height="150em" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=zalven-official&theme=tokyonight" width="100%"/> |
+| <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="GitHub stats" /> | <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="Most committed language" /> |
 |---|---|
 
-| <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=zalven-official&theme=tokyonight" height="185" width="90%"/> | <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=zalven-official&theme=tokyonight" height="185" width="90%"/> |
+| <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="Repositories per language" /> | <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=zalven-official&theme=tokyonight" height="185" width="90%" alt="GitHub profile details" /> |
 |---|---|
 
-
-| <img height="187em" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=zalven-official&theme=tokyonight" width="100%"/> |
-|---|
-
-| <img src="https://github-readme-activity-graph.vercel.app/graph?username=zalven-official&theme=tokyo-night&hide_border=true&area=true&custom_title=Activity" width="100%" height="230em"/> |
-|---|
-
-
-<img src="gopher-landscape-animation.gif" alt="Go Gopher Animation" width="20%" height="auto"/> 
+<img src="asset/readme/gopher-landscape-animation.gif" alt="Go Gopher Animation" width="20%" height="auto" />
 
 </div>
 
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zalven/zalven/main/footer-cover.png" width="100%" />
+  <img src="asset/readme/footer-cover.png" alt="Footer" width="100%" />
 </p>
-
