@@ -9,10 +9,38 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --animate-wave: wave-drift 60s linear infinite;
+  --animate-arch: arch-bob 7s ease-in-out infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-letter: letter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes wave-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes arch-bob {
+    50% {
+      transform: translateY(-0.6rem);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+  @keyframes letter {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) rotate(-6deg) scale(0.9);
+      filter: blur(10px);
+    }
+  }
   --font-display: "Caveat Brush", cursive;
   --font-heading: var(--font-sans);
   --font-sans: "Barlow", sans-serif;
   --color-sky-deep: var(--sky-deep);
+  --color-sky-top: var(--sky-top);
   --color-wave: var(--wave);
   --color-wave-light: var(--wave-light);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -58,7 +86,7 @@
 /* Theme sampled from the Zalven banner: deep navy night sky, steel-blue waves, white type. */
 :root {
   --sky-top: oklch(0.2 0.03 238);
-  --sky-deep: oklch(0.12 0.015 245);
+  --sky-deep: oklch(0.1 0.012 245);
   --wave: oklch(0.37 0.05 236);
   --wave-light: oklch(0.46 0.07 235);
 
@@ -113,5 +141,85 @@
     @apply min-h-svh bg-background text-foreground antialiased;
     background-image: linear-gradient(to bottom, var(--sky-top), var(--sky-deep));
     background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s ease;
+  transition-delay: var(--d, 0ms);
+}
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.tilt-wrap {
+  perspective: 900px;
+}
+.tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.13),
+    transparent 45%
+  );
+}
+.tilt-wrap:hover .tilt::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
   }
 }

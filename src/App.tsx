@@ -1,3 +1,56 @@
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { Contact } from "@/components/contact";
+import { Experience } from "@/components/experience";
+import { Hero } from "@/components/hero";
+import { KnowledgeGraph } from "@/components/knowledge-graph";
+import { Nav } from "@/components/nav";
+import { EducationBlock, ResearchGrid } from "@/components/more-sections";
+import { Reveal } from "@/components/reveal";
+import { Section } from "@/components/section";
+import { SkillsMarquee } from "@/components/skills-marquee";
+import { Starfield } from "@/components/starfield";
+
 export function App() {
-  return <main className="min-h-svh" />;
+  // the knowledge graph is a desktop/tablet experience: it is not rendered on phones
+  const showGraph = useMediaQuery("(min-width: 640px)");
+
+  return (
+    <>
+      <Starfield />
+      <Nav />
+      <Hero />
+
+      {/* Soft landing: the hero's black hill fades into the page so there is no hard seam */}
+      <div
+        aria-hidden
+        className="pointer-events-none -mb-56 h-56 bg-gradient-to-b from-black via-black/60 to-transparent"
+      />
+
+      {showGraph && (
+        <section id="graph" className="relative mx-auto w-full max-w-7xl px-6 py-12 sm:py-20">
+          <Reveal>
+            <KnowledgeGraph />
+          </Reveal>
+        </section>
+      )}
+
+      <section id="skills" className="py-10">
+        <SkillsMarquee />
+      </section>
+
+      <Section id="research" index="01" title="Research">
+        <ResearchGrid />
+      </Section>
+
+      <Section id="mentorship" index="02" title="Mentorship & education">
+        <EducationBlock />
+      </Section>
+
+      <Section id="experience" index="03" title="Experience">
+        <Experience />
+      </Section>
+
+      <Contact />
+    </>
+  );
 }
