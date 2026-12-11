@@ -1,5 +1,6 @@
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { Contact } from "@/components/contact";
+import { Faq } from "@/components/faq";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
@@ -48,6 +49,10 @@ export function App() {
 
       <Section id="experience" index="03" title="Experience">
         <Experience />
+      </Section>
+
+      <Section id="faq" index="04" title="FAQ">
+        <Faq />
       </Section>
 
       <Contact />

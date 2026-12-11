@@ -1,0 +1,10 @@
+{
+  "name": "Zalven Dayao — Portfolio",
+  "short_name": "Zalven",
+  "description": "Backend software engineer portfolio",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050b1a",
+  "theme_color": "#050b1a",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

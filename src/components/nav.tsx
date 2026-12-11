@@ -1,12 +1,22 @@
+import {
+  Briefcase,
+  CircleHelp,
+  FlaskConical,
+  GraduationCap,
+  Mail,
+  Network,
+  Sparkles,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
-  ["graph", "Graph"],
-  ["skills", "Skills"],
-  ["research", "Research"],
-  ["mentorship", "Mentorship"],
-  ["experience", "Experience"],
-  ["contact", "Contact"],
+  ["graph", "Graph", Network],
+  ["skills", "Skills", Sparkles],
+  ["research", "Research", FlaskConical],
+  ["mentorship", "Mentorship", GraduationCap],
+  ["experience", "Experience", Briefcase],
+  ["faq", "FAQ", CircleHelp],
+  ["contact", "Contact", Mail],
 ] as const;
 
 /** Scroll-progress bar plus a glass nav that slides in after the hero and highlights the current section. */
@@ -57,18 +67,22 @@ export function Nav() {
         }`}
       >
         <ul className="flex items-center justify-between gap-0 text-[0.7rem] sm:gap-0.5 sm:text-sm">
-          {LINKS.map(([id, label]) => (
+          {LINKS.map(([id, label, Icon]) => (
             <li key={id} className={id === "graph" ? "max-sm:hidden" : undefined}>
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className={`rounded-full px-2 py-1.5 whitespace-nowrap transition-colors max-[340px]:px-1.5 min-[400px]:px-2.5 sm:px-3.5 sm:py-1 ${
+                aria-label={label}
+                title={label}
+                className={`flex items-center gap-1.5 rounded-full px-2.5 py-2 whitespace-nowrap transition-colors sm:px-3.5 sm:py-1 ${
                   active === id
                     ? "bg-wave text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {label}
+                <Icon aria-hidden className="size-4 shrink-0" />
+                {/* phones: icon-only, except the active section which shows its name */}
+                <span className={active === id ? undefined : "max-sm:hidden"}>{label}</span>
               </a>
             </li>
           ))}

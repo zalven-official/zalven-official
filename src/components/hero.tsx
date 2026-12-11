@@ -1,8 +1,8 @@
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 
-import resumeUrl from "@/assets/resume.pdf?url";
 import { Constellation } from "@/components/constellation";
+import { ResumeButton } from "@/components/resume-button";
 import { SocialLinks } from "@/components/social-links";
 import { Waves } from "@/components/waves";
 
@@ -93,14 +93,9 @@ export function Hero() {
           Explore my work
           <ArrowRight aria-hidden className="size-4" />
         </a>
-        <a
-          href={resumeUrl}
-          download="Zalven-Dayao-Resume.pdf"
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-background/30 px-6 py-2.5 text-sm font-medium backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-wave-light hover:bg-wave/50"
-        >
-          <Download aria-hidden className="size-4" />
+        <ResumeButton className="inline-flex items-center gap-2 rounded-full border border-border bg-background/30 px-6 py-2.5 text-sm font-medium backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-wave-light hover:bg-wave/50">
           Résumé
-        </a>
+        </ResumeButton>
       </div>
 
       <SocialLinks className="mt-6 animate-rise [animation-delay:1.7s]" />

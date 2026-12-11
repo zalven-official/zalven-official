@@ -1,8 +1,8 @@
-import { Download, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
-import resumeUrl from "@/assets/resume.pdf?url";
 import { Constellation } from "@/components/constellation";
 import { Reveal } from "@/components/reveal";
+import { ResumeButton } from "@/components/resume-button";
 import { SocialLinks } from "@/components/social-links";
 import { Stats } from "@/components/stats";
 import { Waves } from "@/components/waves";
@@ -36,14 +36,9 @@ export function Contact() {
           <Mail aria-hidden className="size-4 shrink-0" />
           {profile.email}
         </a>
-        <a
-          href={resumeUrl}
-          download="Zalven-Dayao-Resume.pdf"
-          className={`${linkClass} inline-flex items-center justify-center gap-2`}
-        >
-          <Download aria-hidden className="size-4" />
+        <ResumeButton className={`${linkClass} inline-flex items-center justify-center gap-2`}>
           Download résumé
-        </a>
+        </ResumeButton>
       </Reveal>
 
       <Reveal delay={150} className="mt-6">

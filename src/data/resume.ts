@@ -9,6 +9,55 @@ export const profile = {
   bio: "Engaged, creative computer science student. Seeking to leverage exemplary problem-solving skills, analytical skills, creativity skills, and coding skills.",
 };
 
+export const site = {
+  url: "https://zalven-official.github.io/zalven-official/",
+  title: "Zalven Dayao — Backend Software Engineer (Go, Rust) · Portfolio",
+  headline: "Backend Software Engineer",
+  description:
+    "Portfolio of Zalven Dayao, a backend software engineer from Quezon City, Philippines and founder of Lands Horizon. Go, Rust, distributed systems, fintech and AI tooling.",
+  location: { city: "Quezon City", country: "PH", countryName: "Philippines" },
+};
+
+/** Question-and-answer pairs: shown on the page, mirrored in FAQPage JSON-LD and llms.txt. */
+export const faq: { q: string; a: string }[] = [
+  {
+    q: "Who is Zalven Dayao?",
+    a: "Zalven Dayao is a backend software engineer from Quezon City, Philippines, and the founder of Lands Horizon. He builds high-concurrency backends in Go and Rust and has worked on fintech platforms, AI and LLM tooling, and real-time game backends.",
+  },
+  {
+    q: "What is Zalven working on now?",
+    a: "Since May 2026 he has been a Backend Software Engineer (Go) at Tata Consultancy Services on the 9News Australia account, building a subscription and entitlement engine (Zuora, Salesforce CPQ), identity flows (Auth0, SAP Gigya) and Kafka-based services on Kubernetes.",
+  },
+  {
+    q: "What is Lands Horizon?",
+    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform scaled to nearly 100,000 users after raising 2,000,000 in startup funding, with a Go banking engine built for ACID compliance and sub-millisecond p99 latency, plus Rust libraries and an OpenTelemetry-based observability stack.",
+  },
+  {
+    q: "What is pdf-engine?",
+    a: "pdf-engine is an open-source HTML-to-PDF engine from Lands Horizon: one Rust layout engine compiled to WebAssembly for browsers and native for Node, Electron, Tauri, Docker and the command line. It produces real vector-text PDFs with no Chromium, and it generates the résumé you can download from this site.",
+  },
+  {
+    q: "Which technologies does Zalven use?",
+    a: "Mainly Go, Rust and TypeScript with PostgreSQL, Kafka, Valkey/Redis, Kubernetes, Docker and OpenTelemetry. On the AI side: LangChain, LangGraph, RAG, MCP and FastAPI. He has also built with React, Vue, Next.js, Laravel, Flask, Django, Unity and Ruby on Rails.",
+  },
+  {
+    q: "What AI and machine learning experience does he have?",
+    a: "At MultiplAI and GenAI Labs (December 2023 to April 2025) he built MCP integrations, multimodal LLM apps with RAG, LangChain and LangGraph agents, FastAPI microservices, and fine-tuned LLAMA 2. His research covers Filipino fake news detection, COVID-19 forecasting, music genre and coffee roast classification, and cement strength prediction.",
+  },
+  {
+    q: "Where did Zalven study?",
+    a: "He earned a Bachelor of Science in Computer Science with an AI/ML and NLP specialization at New Era University in Quezon City (July 2019 to April 2023).",
+  },
+  {
+    q: "Does he mentor or give talks?",
+    a: "Yes. He has tutored and mentored students from New Era University, OLFU, AMA, Isabela State University and the University of Makati on research and coding interviews, and has been a guest speaker on version control, machine learning and agentic workflows.",
+  },
+  {
+    q: "How can I contact Zalven?",
+    a: "Email zalvendayao888@gmail.com, message him on WhatsApp or Viber, or find him on GitHub (github.com/zalven-official). The links are at the top and bottom of this page.",
+  },
+];
+
 export const stats = [
   { value: 2, suffix: "M", label: "Startup funding raised" },
   { value: 100, prefix: "~", suffix: "K", label: "Banking platform users" },
