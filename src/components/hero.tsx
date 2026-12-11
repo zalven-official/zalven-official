@@ -1,44 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 
 import { Constellation } from "@/components/constellation";
 import { ResumeButton } from "@/components/resume-button";
 import { SocialLinks } from "@/components/social-links";
 import { Waves } from "@/components/waves";
-import { reducedMotion, useMode } from "@/lib/mode";
+import { useMode } from "@/lib/mode";
 
 const Hero3D = lazy(() => import("@/components/hero-3d"));
-
-const ROLES = [
-  "Backend engineer",
-  "Go · Rust · distributed systems",
-  "Founder of Lands Horizon",
-  "AI & ML tinkerer",
-];
-
-/** Cycles through short descriptors with a rise-and-fade swap. */
-function RoleRotator() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reducedMotion()) return;
-    const id = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <p
-      aria-live="off"
-      className="flex h-8 items-center justify-center font-mono text-sm tracking-wide text-wave-light brightness-150 sm:text-base"
-    >
-      <span aria-hidden className="mr-2 text-foreground/50">
-        {">"}
-      </span>
-      <span key={i} className="animate-rise">
-        {ROLES[i]}
-      </span>
-      <span aria-hidden className="animate-caret ml-1 inline-block h-5 w-[2px] bg-wave-light" />
-    </p>
-  );
-}
 
 const ctaClass =
   "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-lg shadow-wave/40 transition-all hover:-translate-y-0.5 hover:bg-wave-light";
@@ -81,12 +50,15 @@ export function Hero() {
       </h1>
 
       <div className="animate-rise [animation-delay:1.1s]">
-        <RoleRotator />
+        <p className="text-xl font-medium text-white sm:text-2xl">Backend Software Engineer</p>
+        <p className="mt-1 font-mono text-sm tracking-wide text-wave-light brightness-150 sm:text-base">
+          Go · Rust · distributed systems · AI tooling
+        </p>
       </div>
 
-      <p className="mt-3 max-w-md animate-rise text-sm text-balance text-muted-foreground [animation-delay:1.3s] sm:text-base">
-        Building high-concurrency backends, fintech platforms and AI tooling. Welcome, how can I
-        help you?
+      <p className="mt-4 max-w-xl animate-rise text-sm text-balance text-muted-foreground [animation-delay:1.3s] sm:text-base">
+        Founder of Lands Horizon. Built a digital banking platform for ~100K users, and now builds
+        subscription and identity systems for 9News Australia at TCS.
       </p>
 
       <div className="mt-7 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:1.5s]">
@@ -109,7 +81,7 @@ export function Hero() {
       <a
         href="#graph"
         aria-label="Scroll down"
-        className="absolute bottom-[15svh] left-1/2 hidden -translate-x-1/2 animate-rise flex-col items-center gap-1 text-[0.65rem] tracking-[0.3em] text-muted-foreground uppercase [animation-delay:2s] sm:flex"
+        className="absolute bottom-[23svh] left-1/2 hidden -translate-x-1/2 animate-rise flex-col items-center gap-1 text-[0.65rem] tracking-[0.3em] text-muted-foreground uppercase [animation-delay:2s] sm:flex"
       >
         Scroll
         <span aria-hidden className="relative h-8 w-px overflow-hidden bg-border">

@@ -66,6 +66,10 @@ export function KnowledgeGraph() {
   const popRef = useRef<HTMLDivElement>(null);
   const placeRef = useRef<() => void>(undefined);
   const [activeId, setActiveId] = useState<string | null>(null);
+  // node types the visitor switched off with the legend (they fade out, labels hidden)
+  const [hiddenTypes, setHiddenTypes] = useState<Set<string>>(new Set());
+  const hiddenRef = useRef(hiddenTypes);
+  const drawRef = useRef<() => void>(undefined);
 
   const adjacency = useMemo(() => {
     const map = new Map<string, Set<string>>();
@@ -75,6 +79,12 @@ export function KnowledgeGraph() {
     }
     return map;
   }, []);
+
+  // legend toggles: keep the canvas loop's ref in step and repaint (needed when motion is reduced)
+  useEffect(() => {
+    hiddenRef.current = hiddenTypes;
+    drawRef.current?.();
+  }, [hiddenTypes]);
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -229,7 +239,7 @@ export function KnowledgeGraph() {
 
       for (const n of nodes) {
         const on = lit(n);
-        ctx.globalAlpha = on ? 1 : 0.22;
+        ctx.globalAlpha = hiddenRef.current.has(n.type) ? 0.06 : on ? 1 : 0.22;
         ctx.fillStyle = COLOR[n.type];
         ctx.strokeStyle = COLOR[n.type];
         if (n.type === "role") {
@@ -260,17 +270,41 @@ export function KnowledgeGraph() {
           ctx.arc(n.x, n.y, n === focus ? n.r + 2 : n.r, 0, Math.PI * 2);
           ctx.fill();
         }
+      }
+
+      // Labels in priority order; a label that would collide with one already placed is skipped
+      // (unless it belongs to the focused node or its neighbours), so the outer ring stays legible.
+      const PRIORITY = { me: 0, role: 1, project: 2, skill: 3 } as const;
+      const placed: [number, number, number, number][] = [];
+      const order = [...nodes].sort(
+        (p, q) =>
+          Number(!lit(p) || !focus) - Number(!lit(q) || !focus) ||
+          PRIORITY[p.type] - PRIORITY[q.type],
+      );
+      for (const n of order) {
+        if (hiddenRef.current.has(n.type)) continue;
         const big = n.type === "me" || n.type === "role";
-        // phones: skill labels only appear for the tapped node and its neighbours
         ctx.font = `${big ? 600 : 500} ${big ? 15 : 13}px Barlow, sans-serif`;
         ctx.textAlign = "center";
+        const w = ctx.measureText(n.label).width + 8;
+        const y = n.y + n.r + (big ? 20 : 17);
+        const box: [number, number, number, number] = [n.x - w / 2, y - 13, w, 17];
+        const must = n.type === "me" || (focus && lit(n));
+        const clash = placed.some(
+          ([x, y0, bw, bh]) =>
+            box[0] < x + bw && box[0] + box[2] > x && box[1] < y0 + bh && box[1] + box[3] > y0,
+        );
+        if (clash && !must) continue;
+        placed.push(box);
+        ctx.globalAlpha = lit(n) ? 1 : 0.22;
         ctx.fillStyle = "#fff";
-        ctx.fillText(n.label, n.x, n.y + n.r + (big ? 20 : 17));
+        ctx.fillText(n.label, n.x, y);
       }
       ctx.restore();
       ctx.globalAlpha = 1;
       place();
     };
+    drawRef.current = draw;
 
     const frame = () => {
       simulate();
@@ -418,23 +452,45 @@ export function KnowledgeGraph() {
         )}
       </div>
 
-      <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 px-4 text-xs text-muted-foreground">
-        <li className="flex items-center gap-2">
+      <ul className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-2 px-4 text-xs text-muted-foreground">
+        <li className="flex items-center gap-2 px-2 py-1">
           <span className="size-3 rounded-full border-2 border-white" />
           Me
         </li>
-        <li className="flex items-center gap-2">
-          <span className="size-3 border-2 border-[#8cc4e6]" />
-          Role / topic
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="size-2.5 bg-[#f2f8fc]" />
-          Project
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-[#cfe3f1]" />
-          Skill
-        </li>
+        {(
+          [
+            [
+              "role",
+              "Roles / topics",
+              <span key="r" className="size-3 border-2 border-[#8cc4e6]" />,
+            ],
+            ["project", "Projects", <span key="p" className="size-2.5 bg-[#f2f8fc]" />],
+            ["skill", "Skills", <span key="s" className="size-2 rounded-full bg-[#cfe3f1]" />],
+          ] as const
+        ).map(([type, label, mark]) => (
+          <li key={type}>
+            <button
+              type="button"
+              aria-pressed={!hiddenTypes.has(type)}
+              title={`Show or hide ${label.toLowerCase()}`}
+              onClick={() =>
+                setHiddenTypes((prev) => {
+                  const next = new Set(prev);
+                  if (!next.delete(type)) next.add(type);
+                  return next;
+                })
+              }
+              className={`flex items-center gap-2 rounded-full border px-3 py-1 transition-colors hover:text-foreground ${
+                hiddenTypes.has(type)
+                  ? "border-transparent line-through opacity-50"
+                  : "border-border"
+              }`}
+            >
+              {mark}
+              {label}
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -13,9 +13,10 @@ export function Stats() {
               <dt className="font-display text-4xl sm:text-5xl">
                 <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </dt>
-              <dd className="mt-1 text-xs tracking-wide text-muted-foreground uppercase">
+              <dd className="mt-1 text-xs font-medium tracking-wide text-foreground/90 uppercase">
                 {s.label}
               </dd>
+              <dd className="mt-0.5 text-xs text-muted-foreground">{s.note}</dd>
             </div>
           </Tilt>
         </Reveal>

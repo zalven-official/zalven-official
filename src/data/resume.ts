@@ -6,7 +6,7 @@ export const profile = {
   phone: "+639916171081",
   whatsapp: "https://wa.me/639916171081",
   viber: "viber://chat?number=%2B639916171081",
-  bio: "Engaged, creative computer science student. Seeking to leverage exemplary problem-solving skills, analytical skills, creativity skills, and coding skills.",
+  bio: "Backend software engineer and founder of Lands Horizon. I build high-concurrency Go and Rust systems for fintech and media, with a computer science background in AI and NLP research.",
 };
 
 export const site = {
@@ -59,10 +59,16 @@ export const faq: { q: string; a: string }[] = [
 ];
 
 export const stats = [
-  { value: 2, suffix: "M", label: "Startup funding raised" },
-  { value: 100, prefix: "~", suffix: "K", label: "Banking platform users" },
-  { value: 50, suffix: "%", label: "Infra overhead cut" },
-  { value: 5, suffix: "+", label: "Years building startups" },
+  { value: 2, suffix: "M", label: "Startup funding raised", note: "for Lands Horizon" },
+  {
+    value: 100,
+    prefix: "~",
+    suffix: "K",
+    label: "Banking platform users",
+    note: "digital banking for cooperatives",
+  },
+  { value: 50, suffix: "%", label: "Server overhead cut", note: "Go core banking engine" },
+  { value: 5, suffix: "+", label: "Years building startups", note: "founder and lead architect" },
 ];
 
 export interface Role {
