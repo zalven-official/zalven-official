@@ -49,7 +49,6 @@ const TEMPLATE = /* html */ `<!doctype html>
     <img src="signature" style="width: 70mm">
     <p>{{ name }}</p>
   </div>
-  {% if pdfs %}<p class="note">Provided as separate PDF files: {{ pdfs }}.</p>{% endif %}
 
   {% for im in pages %}
   <div class="doc" style="page-break-before: always">
@@ -72,16 +71,11 @@ export async function downloadVaultPdf(data: VaultData) {
   const images: Record<string, Blob> = {};
   // one scan per page: the engine drops images that straddle a page break
   const pages: { title: string; key: string; width: number; caption: string }[] = [];
-  const pdfs: string[] = [];
 
   const jobs: Promise<void>[] = [];
   for (const s of data.sections) {
     for (const it of s.items) {
       for (const f of it.files ?? []) {
-        if (f.mime === "application/pdf") {
-          pdfs.push(`${it.label} (${f.caption})`);
-          continue;
-        }
         const slot = {
           title: it.value ? `${it.label}: ${it.value}` : it.label,
           key: `img-${f.id}`,
@@ -132,7 +126,6 @@ export async function downloadVaultPdf(data: VaultData) {
                 })),
             })),
           pages,
-          pdfs: pdfs.join("; "),
         },
         images,
         onImageError: (src: string, reason: unknown) =>

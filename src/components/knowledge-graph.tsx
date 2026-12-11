@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { skillIcon } from "@/lib/skill-icons";
 import { describeNode, graphLinks, graphNodes, type GraphNodeData } from "@/data/resume";
 
 interface SimNode extends GraphNodeData {
@@ -9,8 +10,11 @@ interface SimNode extends GraphNodeData {
   vy: number;
   r: number;
   pinned: boolean;
+  /** brand icon for skill nodes that have one */
+  icon?: { path: Path2D; color: string };
 }
 
+const ICON_RADIUS = 12;
 const RADIUS = { me: 20, role: 13, skill: 6.5, project: 8 } as const;
 const COLOR = { me: "#ffffff", role: "#8cc4e6", skill: "#cfe3f1", project: "#f2f8fc" } as const;
 
@@ -92,15 +96,19 @@ export function KnowledgeGraph() {
     const initH = canvas.clientHeight || 600;
     const S0 = brainScale(initW, initH);
     const spots = brainPoints(graphNodes.length);
-    const nodes: SimNode[] = graphNodes.map((n, i) => ({
-      ...n,
-      x: n.type === "me" ? 0 : spots[i]![0] * S0,
-      y: n.type === "me" ? 0 : spots[i]![1] * S0,
-      vx: 0,
-      vy: 0,
-      r: RADIUS[n.type],
-      pinned: n.type === "me",
-    }));
+    const nodes: SimNode[] = graphNodes.map((n, i) => {
+      const brand = n.type === "skill" ? skillIcon(n.label) : null;
+      return {
+        ...n,
+        x: n.type === "me" ? 0 : spots[i]![0] * S0,
+        y: n.type === "me" ? 0 : spots[i]![1] * S0,
+        vx: 0,
+        vy: 0,
+        r: brand ? ICON_RADIUS : RADIUS[n.type],
+        pinned: n.type === "me",
+        icon: brand ? { path: new Path2D(brand.path), color: brand.color } : undefined,
+      };
+    });
     const byId = new Map(nodes.map((n) => [n.id, n]));
     const links = graphLinks.map(([a, b]) => ({ a: byId.get(a)!, b: byId.get(b)! }));
 
@@ -236,6 +244,16 @@ export function KnowledgeGraph() {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r * 0.4, 0, Math.PI * 2);
           ctx.fill();
+        } else if (n.icon) {
+          // skill with a brand icon: just the white logo, no disc behind it
+          const r = n === focus ? n.r + 2 : n.r;
+          const size = r * 1.3;
+          ctx.save();
+          ctx.translate(n.x - size / 2, n.y - size / 2);
+          ctx.scale(size / 24, size / 24);
+          ctx.fillStyle = n.icon.color;
+          ctx.fill(n.icon.path);
+          ctx.restore();
         } else {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n === focus ? n.r + 2 : n.r, 0, Math.PI * 2);

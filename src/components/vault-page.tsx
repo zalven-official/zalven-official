@@ -4,7 +4,6 @@ import {
   Download,
   Copy,
   ExternalLink,
-  FileText,
   Lock,
   LockOpen,
   Loader2,
@@ -54,17 +53,7 @@ function FileView({ file }: { file: VaultFile }) {
 
   if (failed) return <p className="text-sm text-red-400">{file.caption}: failed to load</p>;
   if (!url) return <div className="h-40 w-56 animate-pulse rounded-lg bg-wave/30" aria-hidden />;
-  return file.mime === "application/pdf" ? (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener"
-      className="flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-background/40 text-sm hover:bg-wave/40"
-    >
-      <FileText aria-hidden className="size-8" />
-      {file.caption}
-    </a>
-  ) : (
+  return (
     <a href={url} target="_blank" rel="noopener" className="block">
       <img
         src={url}

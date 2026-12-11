@@ -160,7 +160,18 @@ export default function Hero3D({ className }: { className?: string }) {
       pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
 
-    const clock = new THREE.Clock();
+    // tiny stand-in for THREE.Clock, which three.js has deprecated
+    const clock = {
+      last: performance.now(),
+      elapsedTime: 0,
+      getDelta() {
+        const now = performance.now();
+        const d = (now - this.last) / 1000;
+        this.last = now;
+        this.elapsedTime += d;
+        return d;
+      },
+    };
     let raf = 0;
     let running = false;
     const frame = () => {

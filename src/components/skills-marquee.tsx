@@ -1,6 +1,50 @@
+import {
+  BookOpenText,
+  Brain,
+  Cloud,
+  CreditCard,
+  Database,
+  Globe,
+  KeyRound,
+  ListChecks,
+  Network,
+  ToggleRight,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { skillGroups } from "@/data/resume";
+import { skillIcon } from "@/lib/skill-icons";
+
+/** Generic icons for skills that have no brand icon. */
+const FALLBACK: Record<string, LucideIcon> = {
+  Hertz: Zap,
+  "Bun ORM": Database,
+  Asynq: ListChecks,
+  "Salesforce CPQ": Cloud,
+  Zuora: CreditCard,
+  Unleash: ToggleRight,
+  PASETO: KeyRound,
+  gRPC: Network,
+  REST: Globe,
+  RAG: BookOpenText,
+  DCNN: Brain,
+  LSTM: Brain,
+};
+
+function SkillGlyph({ name }: { name: string }) {
+  const brand = skillIcon(name);
+  if (brand) {
+    return (
+      <svg aria-hidden viewBox="0 0 24 24" className="size-4 shrink-0" fill={brand.color}>
+        <path d={brand.path} />
+      </svg>
+    );
+  }
+  const Fallback = FALLBACK[name];
+  return Fallback ? <Fallback aria-hidden className="size-4 shrink-0 text-white" /> : null;
+}
 
 /** px/s of constant drift per row; rows alternate direction and also react to scroll speed. */
 const SPEEDS = [46, 72, 34];
@@ -22,8 +66,9 @@ function Row({
             key={`${s}-${i}`}
             aria-hidden={i >= items.length}
             style={{ animationDelay: `${(i % items.length) * 180}ms` }}
-            className="animate-bob rounded-full border border-border bg-card/50 px-4 py-1.5 text-sm whitespace-nowrap backdrop-blur-sm transition-[transform,background-color,border-color] duration-200 hover:scale-110 hover:border-wave-light hover:bg-wave/70"
+            className="animate-bob flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm whitespace-nowrap transition-[transform,background-color,border-color] duration-200 hover:scale-110 hover:border-wave-light hover:bg-wave/40"
           >
+            <SkillGlyph name={s} />
             {s}
           </li>
         ))}
