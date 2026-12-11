@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 
+import { VaultIcon } from "@/lib/vault-icons";
 import { type VaultData, type VaultFile, type VaultItem, loadFile, unlock } from "@/lib/vault";
 
 const AUTO_LOCK_MS = 5 * 60_000;
@@ -69,18 +70,27 @@ function FileView({ file }: { file: VaultFile }) {
 function VaultRow({ item: it }: { item: VaultItem }) {
   const [open, setOpen] = useState(false);
   const expandable = Boolean(it.files?.length || it.links?.length || it.note);
+  const expired = it.expiry?.toLowerCase().includes("expired");
   const head = (
-    <>
-      <span className="font-medium">{it.label}</span>
-      {it.value && <span className="text-muted-foreground"> — {it.value}</span>}
-      {it.expiry && <span className="text-muted-foreground"> · expiry — {it.expiry}</span>}
-    </>
+    <span className="flex min-w-0 items-start gap-3">
+      <VaultIcon name={it.icon} className="mt-0.5 size-5 shrink-0 text-white/80" />
+      <span className="min-w-0 break-words">
+        <span className="font-medium">{it.label}</span>
+        {it.value && <span className="font-mono text-sm text-muted-foreground"> — {it.value}</span>}
+        {it.expiry && (
+          <span className={`text-sm ${expired ? "text-red-400" : "text-emerald-400"}`}>
+            {" "}
+            · expiry — {it.expiry}
+          </span>
+        )}
+      </span>
+    </span>
   );
 
   if (!expandable) {
     return (
       <li className="flex items-center justify-between gap-3 px-4 py-3">
-        <p className="min-w-0 break-words">{head}</p>
+        <div className="min-w-0">{head}</div>
         {it.value && <CopyButton text={it.value} />}
       </li>
     );
@@ -89,7 +99,7 @@ function VaultRow({ item: it }: { item: VaultItem }) {
     <li>
       <details onToggle={(e) => setOpen(e.currentTarget.open)} className="group">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-          <p className="min-w-0 break-words">{head}</p>
+          <div className="min-w-0">{head}</div>
           <span className="flex shrink-0 items-center gap-1">
             {it.value && <CopyButton text={it.value} />}
             <ChevronDown
@@ -260,6 +270,7 @@ export function VaultPage() {
                 aria-hidden
                 className="size-4 transition-transform group-not-open/section:-rotate-90"
               />
+              <VaultIcon name={s.icon} className="size-4" />
               <h2>{s.title}</h2>
             </summary>
             <ul className="divide-y divide-border rounded-2xl border border-border bg-background/40">

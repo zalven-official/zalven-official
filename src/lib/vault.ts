@@ -6,6 +6,7 @@ export interface VaultFile {
 }
 export interface VaultItem {
   label: string;
+  icon?: string;
   value?: string;
   note?: string;
   /** shown after the number, e.g. "Mar 2030" */
@@ -17,7 +18,7 @@ export interface VaultData {
   title: string;
   name: string;
   signature?: VaultFile;
-  sections: { title: string; items: VaultItem[] }[];
+  sections: { title: string; icon?: string; items: VaultItem[] }[];
 }
 
 const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
