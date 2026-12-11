@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   Check,
   ChevronDown,
   Download,
@@ -84,6 +85,18 @@ function QrCode({ value, label }: { value: string; label: string }) {
     <img src={src} alt={`${label} QR code`} className="size-40 rounded-lg bg-white p-1" />
   ) : (
     <div className="size-40 animate-pulse rounded-lg bg-wave/30" aria-hidden />
+  );
+}
+
+/** Plain link to the portfolio home (full navigation, so the vault state is dropped). */
+function BackLink({ className }: { className?: string }) {
+  return (
+    <a
+      href={import.meta.env.BASE_URL}
+      className={`flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground ${className ?? ""}`}
+    >
+      <ArrowLeft aria-hidden className="size-4" /> Back to portfolio
+    </a>
   );
 }
 
@@ -266,6 +279,7 @@ export function VaultPage() {
             {busy && <Loader2 aria-hidden className="size-4 animate-spin" />}
             {busy ? "Unlocking…" : "Unlock"}
           </button>
+          <BackLink className="justify-center" />
         </form>
       </main>
     );
@@ -275,6 +289,7 @@ export function VaultPage() {
     <main className="mx-auto max-w-3xl px-6 py-12">
       <header className="mb-8 flex items-start justify-between gap-4">
         <div>
+          <BackLink className="mb-3" />
           <h1 className="font-display text-3xl sm:text-4xl">{data.title}</h1>
           <p className="text-muted-foreground">{data.name}</p>
         </div>
