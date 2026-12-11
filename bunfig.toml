@@ -1,0 +1,5 @@
+[install]
+# Pin exact versions when running `bun add`
+exact = false
+# Skip lifecycle scripts of dependencies unless explicitly trusted
+# (add package names to "trustedDependencies" in package.json)

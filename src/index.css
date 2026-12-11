@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/caveat-brush";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Caveat Brush", cursive;
+  --font-heading: var(--font-sans);
+  --font-sans: "Barlow", sans-serif;
+  --color-sky-deep: var(--sky-deep);
+  --color-wave: var(--wave);
+  --color-wave-light: var(--wave-light);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Theme sampled from the Zalven banner: deep navy night sky, steel-blue waves, white type. */
+:root {
+  --sky-top: oklch(0.2 0.03 238);
+  --sky-deep: oklch(0.12 0.015 245);
+  --wave: oklch(0.37 0.05 236);
+  --wave-light: oklch(0.46 0.07 235);
+
+  --background: oklch(0.15 0.02 242);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.2 0.03 238);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.2 0.03 238);
+  --popover-foreground: oklch(0.99 0 0);
+  --primary: oklch(0.46 0.07 235);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.28 0.04 238);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.24 0.035 238);
+  --muted-foreground: oklch(0.72 0.03 235);
+  --accent: oklch(0.37 0.05 236);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.08 235);
+  --chart-1: oklch(0.46 0.07 235);
+  --chart-2: oklch(0.6 0.08 235);
+  --chart-3: oklch(0.37 0.05 236);
+  --chart-4: oklch(0.75 0.05 235);
+  --chart-5: oklch(0.99 0 0);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.2 0.03 238);
+  --sidebar-foreground: oklch(0.99 0 0);
+  --sidebar-primary: oklch(0.46 0.07 235);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.28 0.04 238);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.6 0.08 235);
+}
+
+/* Single dark theme (matches the banner); .dark kept so shadcn's dark variant works. */
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-svh bg-background text-foreground antialiased;
+    background-image: linear-gradient(to bottom, var(--sky-top), var(--sky-deep));
+    background-attachment: fixed;
+  }
+}
