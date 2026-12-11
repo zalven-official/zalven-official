@@ -1,12 +1,22 @@
+export interface VaultFile {
+  id: string;
+  key: string;
+  caption: string;
+  mime: string;
+}
 export interface VaultItem {
   label: string;
   value?: string;
   note?: string;
+  /** shown after the number, e.g. "Mar 2030" */
+  expiry?: string;
   links?: [string, string][];
+  files?: VaultFile[];
 }
 export interface VaultData {
   title: string;
   name: string;
+  signature?: VaultFile;
   sections: { title: string; items: VaultItem[] }[];
 }
 
@@ -33,4 +43,22 @@ export async function unlock(password: string): Promise<VaultData> {
   );
   const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv) }, key, b64(ct));
   return JSON.parse(new TextDecoder().decode(plain)) as VaultData;
+}
+
+/** Fetches one encrypted scan (iv || ciphertext || tag) and decrypts it with its own key. */
+export async function loadBlob(file: VaultFile): Promise<Blob> {
+  const res = await fetch(`${import.meta.env.BASE_URL}vault/${file.id}.bin`);
+  if (!res.ok) throw new Error("missing");
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const key = await crypto.subtle.importKey("raw", b64(file.key), "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: buf.slice(0, 12) },
+    key,
+    buf.slice(12),
+  );
+  return new Blob([plain], { type: file.mime });
+}
+
+export async function loadFile(file: VaultFile): Promise<string> {
+  return URL.createObjectURL(await loadBlob(file));
 }

@@ -1,7 +1,17 @@
-import { Check, Copy, ExternalLink, Lock, LockOpen, Loader2 } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  Download,
+  Copy,
+  ExternalLink,
+  FileText,
+  Lock,
+  LockOpen,
+  Loader2,
+} from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 
-import { type VaultData, unlock } from "@/lib/vault";
+import { type VaultData, type VaultFile, type VaultItem, loadFile, unlock } from "@/lib/vault";
 
 const AUTO_LOCK_MS = 5 * 60_000;
 
@@ -11,7 +21,9 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       aria-label="Copy"
-      onClick={() => {
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
         void navigator.clipboard.writeText(text);
         setDone(true);
         setTimeout(() => setDone(false), 1500);
@@ -19,6 +31,140 @@ function CopyButton({ text }: { text: string }) {
       className="rounded-md p-1.5 text-muted-foreground hover:bg-wave/50 hover:text-foreground"
     >
       {done ? <Check className="size-4" /> : <Copy className="size-4" />}
+    </button>
+  );
+}
+
+/** Decrypts one scan in the browser and shows it inline (images) or as an open-PDF button. */
+function FileView({ file }: { file: VaultFile }) {
+  const [url, setUrl] = useState("");
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let revoke = "";
+    let dead = false;
+    loadFile(file)
+      .then((u) => (dead ? URL.revokeObjectURL(u) : setUrl((revoke = u))))
+      .catch(() => setFailed(true));
+    return () => {
+      dead = true;
+      if (revoke) URL.revokeObjectURL(revoke);
+    };
+  }, [file]);
+
+  if (failed) return <p className="text-sm text-red-400">{file.caption}: failed to load</p>;
+  if (!url) return <div className="h-40 w-56 animate-pulse rounded-lg bg-wave/30" aria-hidden />;
+  return file.mime === "application/pdf" ? (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener"
+      className="flex h-40 w-56 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-background/40 text-sm hover:bg-wave/40"
+    >
+      <FileText aria-hidden className="size-8" />
+      {file.caption}
+    </a>
+  ) : (
+    <a href={url} target="_blank" rel="noopener" className="block">
+      <img
+        src={url}
+        alt={file.caption}
+        className="max-h-72 max-w-full rounded-lg border border-border object-contain"
+      />
+      <span className="mt-1 block text-xs text-muted-foreground">{file.caption}</span>
+    </a>
+  );
+}
+
+/** One entry: "Label — number (expiry)". Entries with files, links or notes open like a dropdown. */
+function VaultRow({ item: it }: { item: VaultItem }) {
+  const [open, setOpen] = useState(false);
+  const expandable = Boolean(it.files?.length || it.links?.length || it.note);
+  const head = (
+    <>
+      <span className="font-medium">{it.label}</span>
+      {it.value && <span className="text-muted-foreground"> — {it.value}</span>}
+      {it.expiry && <span className="text-muted-foreground"> · expiry — {it.expiry}</span>}
+    </>
+  );
+
+  if (!expandable) {
+    return (
+      <li className="flex items-center justify-between gap-3 px-4 py-3">
+        <p className="min-w-0 break-words">{head}</p>
+        {it.value && <CopyButton text={it.value} />}
+      </li>
+    );
+  }
+  return (
+    <li>
+      <details onToggle={(e) => setOpen(e.currentTarget.open)} className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <p className="min-w-0 break-words">{head}</p>
+          <span className="flex shrink-0 items-center gap-1">
+            {it.value && <CopyButton text={it.value} />}
+            <ChevronDown
+              aria-hidden
+              className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
+            />
+          </span>
+        </summary>
+        <div className="space-y-3 px-4 pb-4">
+          {it.note && <p className="text-sm break-words text-muted-foreground">{it.note}</p>}
+          {/* scans are only fetched and decrypted once the entry is opened */}
+          {open && it.files && (
+            <div className="flex flex-wrap gap-3">
+              {it.files.map((f) => (
+                <FileView key={f.id} file={f} />
+              ))}
+            </div>
+          )}
+          {it.links && (
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {it.links.map(([label, url]) => (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-wave-light underline-offset-4 hover:underline"
+                >
+                  {label} <ExternalLink aria-hidden className="size-3" />
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
+      </details>
+    </li>
+  );
+}
+
+function PdfButton({ data }: { data: VaultData }) {
+  const [state, setState] = useState<"idle" | "busy" | "error">("idle");
+  return (
+    <button
+      type="button"
+      disabled={state === "busy"}
+      onClick={async () => {
+        setState("busy");
+        try {
+          const { downloadVaultPdf } = await import("@/lib/vault-pdf");
+          await downloadVaultPdf(data);
+          setState("idle");
+        } catch (err) {
+          console.error(err);
+          setState("error");
+        }
+      }}
+      className="flex items-center gap-2 rounded-full bg-wave px-4 py-2 text-sm hover:bg-wave-light/40 disabled:opacity-70"
+    >
+      {state === "busy" ? (
+        <Loader2 aria-hidden className="size-4 animate-spin" />
+      ) : (
+        <Download aria-hidden className="size-4" />
+      )}
+      {state === "busy" ? "Building…" : state === "error" ? "Failed, retry" : "Download PDF"}
     </button>
   );
 }
@@ -106,50 +252,33 @@ export function VaultPage() {
           <h1 className="font-display text-3xl sm:text-4xl">{data.title}</h1>
           <p className="text-muted-foreground">{data.name}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setData(null)}
-          className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:bg-wave/50"
-        >
-          <LockOpen aria-hidden className="size-4" /> Lock
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <PdfButton data={data} />
+          <button
+            type="button"
+            onClick={() => setData(null)}
+            className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:bg-wave/50"
+          >
+            <LockOpen aria-hidden className="size-4" /> Lock
+          </button>
+        </div>
       </header>
-      <div className="space-y-8">
+      <div className="space-y-6">
         {data.sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="mb-3 font-mono text-sm tracking-widest text-primary-foreground/70 uppercase">
-              {s.title}
-            </h2>
+          <details key={s.title} open className="group/section">
+            <summary className="mb-3 flex cursor-pointer list-none items-center gap-2 font-mono text-sm tracking-widest text-primary-foreground/70 uppercase [&::-webkit-details-marker]:hidden">
+              <ChevronDown
+                aria-hidden
+                className="size-4 transition-transform group-not-open/section:-rotate-90"
+              />
+              <h2>{s.title}</h2>
+            </summary>
             <ul className="divide-y divide-border rounded-2xl border border-border bg-background/40">
               {s.items.map((it) => (
-                <li key={it.label} className="flex items-start justify-between gap-3 px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="text-sm text-muted-foreground">{it.label}</p>
-                    {it.value && <p className="break-words">{it.value}</p>}
-                    {it.note && (
-                      <p className="text-sm break-words text-muted-foreground">{it.note}</p>
-                    )}
-                    {it.links && (
-                      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                        {it.links.map(([label, url]) => (
-                          <a
-                            key={url}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-wave-light underline-offset-4 hover:underline"
-                          >
-                            {label} <ExternalLink aria-hidden className="size-3" />
-                          </a>
-                        ))}
-                      </p>
-                    )}
-                  </div>
-                  {it.value && <CopyButton text={it.value} />}
-                </li>
+                <VaultRow key={it.label} item={it} />
               ))}
             </ul>
-          </section>
+          </details>
         ))}
       </div>
     </main>
