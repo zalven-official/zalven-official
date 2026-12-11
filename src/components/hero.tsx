@@ -57,8 +57,7 @@ export function Hero() {
       </div>
 
       <p className="mt-4 max-w-xl animate-rise text-sm text-balance text-muted-foreground [animation-delay:1.3s] sm:text-base">
-        Founder of Lands Horizon. Built a digital banking platform for ~100K users, and now builds
-        subscription and identity systems for 9News Australia at TCS.
+        Founder of Lands Horizon. Built a digital banking platform for ~200K users
       </p>
 
       <div className="mt-7 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:1.5s]">
