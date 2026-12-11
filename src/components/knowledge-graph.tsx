@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { skillIcon } from "@/lib/skill-icons";
 import { describeNode, graphLinks, graphNodes, type GraphNodeData } from "@/data/resume";
+import { reducedMotion } from "@/lib/mode";
 
 interface SimNode extends GraphNodeData {
   x: number;
@@ -78,7 +79,7 @@ export function KnowledgeGraph() {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
     let width = 0;
     let height = 0;
     let raf = 0;

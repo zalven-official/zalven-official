@@ -5,6 +5,7 @@ import { Constellation } from "@/components/constellation";
 import { ResumeButton } from "@/components/resume-button";
 import { SocialLinks } from "@/components/social-links";
 import { Waves } from "@/components/waves";
+import { reducedMotion, useMode } from "@/lib/mode";
 
 const Hero3D = lazy(() => import("@/components/hero-3d"));
 
@@ -19,7 +20,7 @@ const ROLES = [
 function RoleRotator() {
   const [i, setI] = useState(0);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion()) return;
     const id = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
     return () => clearInterval(id);
   }, []);
@@ -43,15 +44,20 @@ const ctaClass =
   "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-lg shadow-wave/40 transition-all hover:-translate-y-0.5 hover:bg-wave-light";
 
 export function Hero() {
+  const researcher = useMode().mode === "researcher";
   return (
     <section
       id="top"
       className="relative isolate flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-6 pt-10 pb-[24svh] text-center"
     >
-      <Constellation className="absolute inset-0 -z-10 size-full" />
-      <Suspense fallback={null}>
-        <Hero3D className="pointer-events-none absolute inset-0 -z-10" />
-      </Suspense>
+      {!researcher && (
+        <>
+          <Constellation className="absolute inset-0 -z-10 size-full" />
+          <Suspense fallback={null}>
+            <Hero3D className="pointer-events-none absolute inset-0 -z-10" />
+          </Suspense>
+        </>
+      )}
       <Waves className="absolute inset-x-0 bottom-0 -z-10 h-[20svh] min-h-32" />
 
       <p className="animate-rise text-xs tracking-[0.4em] text-muted-foreground uppercase [animation-delay:100ms] sm:text-sm">

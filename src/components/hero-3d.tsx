@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { reducedMotion } from "@/lib/mode";
 
 type Kind = "triangle" | "square" | "cross" | "circle";
 
@@ -77,7 +78,7 @@ export default function Hero3D({ className }: { className?: string }) {
 
   useEffect(() => {
     const el = mount.current!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
 
     let renderer: THREE.WebGLRenderer;
     try {

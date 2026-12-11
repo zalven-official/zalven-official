@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { reducedMotion } from "@/lib/mode";
 
 interface Star {
   x: number;
@@ -26,7 +27,7 @@ export function Starfield() {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
     let w = 0;
     let h = 0;
     let stars: Star[] = [];

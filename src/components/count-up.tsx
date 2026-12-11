@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useInView } from "@/hooks/use-in-view";
+import { reducedMotion } from "@/lib/mode";
 
 /** Counts from 0 to `value` once visible. */
 export function CountUp({
@@ -19,7 +20,7 @@ export function CountUp({
 
   useEffect(() => {
     if (!inView) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
     const ms = reduced ? 1 : duration;
     let raf = 0;
     const start = performance.now();

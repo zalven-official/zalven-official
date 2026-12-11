@@ -16,6 +16,7 @@ import { useEffect, useRef } from "react";
 
 import { skillGroups } from "@/data/resume";
 import { skillIcon } from "@/lib/skill-icons";
+import { reducedMotion } from "@/lib/mode";
 
 /** Generic icons for skills that have no brand icon. */
 const FALLBACK: Record<string, LucideIcon> = {
@@ -60,7 +61,7 @@ function Row({
   const loop = [...items, ...items];
   return (
     <div className="marquee-mask overflow-hidden py-2">
-      <ul ref={rowRef} className="flex w-max gap-3 will-change-transform">
+      <ul ref={rowRef} className="marquee-list flex w-max gap-3 will-change-transform">
         {loop.map((s, i) => (
           <li
             key={`${s}-${i}`}
@@ -87,7 +88,7 @@ export function SkillsMarquee() {
 
   useEffect(() => {
     const wrap = wrapRef.current!;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion()) return;
 
     const els = rows.current;
     const pos = els.map(() => 0);

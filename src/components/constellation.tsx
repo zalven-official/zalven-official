@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { reducedMotion } from "@/lib/mode";
 
 type Kind = "square" | "square-fill" | "ring" | "dot" | "triangle" | "cross";
 
@@ -42,7 +43,7 @@ export function Constellation({ className }: { className?: string }) {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotion();
     const pointer = { x: -9999, y: -9999 };
     let width = 0;
     let height = 0;

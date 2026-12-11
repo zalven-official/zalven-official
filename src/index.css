@@ -223,3 +223,38 @@ body {
     transform: none;
   }
 }
+
+/* ---------- Researcher mode: black and white, no motion ---------- */
+html[data-mode="researcher"] {
+  filter: grayscale(1) contrast(1.04);
+  scroll-behavior: auto;
+}
+html[data-mode="researcher"] *,
+html[data-mode="researcher"] *::before,
+html[data-mode="researcher"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-mode="researcher"] .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+html[data-mode="researcher"] .tilt {
+  transform: none !important;
+}
+/* skills: a calm wrapped list instead of drifting rows */
+html[data-mode="researcher"] .marquee-mask {
+  mask-image: none;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+html[data-mode="researcher"] .marquee-list {
+  width: auto;
+  flex-wrap: wrap;
+  transform: none !important;
+}
+html[data-mode="researcher"] .marquee-list > li[aria-hidden="true"] {
+  display: none;
+}

@@ -5,6 +5,7 @@ import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { Nav } from "@/components/nav";
+import { ModeToggle } from "@/lib/mode";
 import { EducationBlock, ResearchGrid } from "@/components/more-sections";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
@@ -19,6 +20,7 @@ export function App() {
     <>
       <Starfield />
       <Nav />
+      <ModeToggle />
       <Hero />
 
       {/* Soft landing: the hero's black hill fades into the page so there is no hard seam */}
