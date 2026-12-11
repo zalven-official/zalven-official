@@ -172,10 +172,36 @@ export function seo(): Plugin {
     name: "portfolio-seo",
     transformIndexHtml: {
       order: "pre",
-      handler(html) {
+      handler(html, ctx) {
         const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "meta", attrs });
         const image = `${URL_}og-image.png`;
         const tags: HtmlTagDescriptor[] = [
+          // security: no inline/remote script, no plugins, no foreign embeds. (`wasm-unsafe-eval`
+          // is needed by the PDF engine; styles stay inline because Tailwind/React set style attributes.)
+          // Only in production: the dev server needs inline scripts for hot reload.
+          ...(ctx.server
+            ? []
+            : [
+                {
+                  tag: "meta",
+                  attrs: {
+                    "http-equiv": "Content-Security-Policy",
+                    content: [
+                      "default-src 'self'",
+                      "script-src 'self' 'wasm-unsafe-eval'",
+                      "style-src 'self' 'unsafe-inline'",
+                      "img-src 'self' data: blob:",
+                      "font-src 'self' data:",
+                      "connect-src 'self' blob: data:",
+                      "worker-src 'self' blob:",
+                      "object-src 'none'",
+                      "base-uri 'self'",
+                      "form-action 'self'",
+                    ].join("; "),
+                  },
+                } satisfies HtmlTagDescriptor,
+              ]),
+          meta({ name: "referrer", content: "strict-origin-when-cross-origin" }),
           meta({ name: "description", content: site.description }),
           meta({ name: "author", content: profile.name }),
           meta({
