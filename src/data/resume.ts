@@ -30,7 +30,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What is Lands Horizon?",
-    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform scaled to nearly 100,000 users after raising 2,000,000 in startup funding, with a Go banking engine built for ACID compliance and sub-millisecond p99 latency, plus Rust libraries and an OpenTelemetry-based observability stack.",
+    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform grew to nearly 100,000 cooperative members after raising ₱2,000,000 (Philippine pesos) from investors, with a Go banking engine built for ACID compliance, plus Rust libraries and an OpenTelemetry-based observability stack.",
   },
   {
     q: "What is pdf-engine?",
@@ -59,16 +59,27 @@ export const faq: { q: string; a: string }[] = [
 ];
 
 export const stats = [
-  { value: 2, suffix: "M", label: "Startup funding raised", note: "for Lands Horizon" },
+  {
+    value: 2,
+    prefix: "₱",
+    suffix: "M",
+    label: "Funding raised",
+    note: "Philippine pesos, from investors",
+  },
   {
     value: 100,
     prefix: "~",
     suffix: "K",
-    label: "Banking platform users",
-    note: "digital banking for cooperatives",
+    label: "Cooperative members",
+    note: "members on the Lands Horizon platform",
   },
-  { value: 50, suffix: "%", label: "Server overhead cut", note: "Go core banking engine" },
-  { value: 5, suffix: "+", label: "Years building startups", note: "founder and lead architect" },
+  {
+    value: 50,
+    suffix: "%",
+    label: "Server overhead cut",
+    note: "reported by Lands Horizon, own measure",
+  },
+  { value: 5, suffix: "+", label: "Years building startups", note: "founder since Nov 2020" },
 ];
 
 export interface Role {
@@ -106,8 +117,8 @@ export const roles: Role[] = [
     location: "Quezon City, PH",
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
-      "Raised 2,000,000 in startup funding and scaled to nearly 100,000 users, cutting server overhead by 50%.",
-      "Core banking engine in Go (Hertz, Uber Fx) with strict ACID compliance and sub-millisecond p99 latency.",
+      "Raised ₱2,000,000 (Philippine pesos) from investors; the platform grew to nearly 100,000 cooperative members, and server overhead was cut by 50%.",
+      "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
       "Custom CQRS split between WriteDB and ReadDB, with application-level projections instead of CDC pipelines.",
       "Financial modules (ledger, vouchers, loans, interest accrual) on shopspring/decimal plus the numi18n library.",
       "In-house resilience framework: circuit breakers, request coalescing, Valkey idempotency locks, Asynq queues, franz-go Kafka.",
@@ -144,29 +155,29 @@ export const roles: Role[] = [
     ],
   },
   {
-    id: "rp",
-    company: "RP INNOTECH",
-    title: "Software Developer Engineer",
-    period: "Oct 2021 – Nov 2022",
-
-    summary: "CMS/POS with Ruby on Rails and disaster-risk education games.",
-    bullets: [
-      "Built a CMS with point-of-sale features for delivering goods using Ruby on Rails, SCSS, PUG and PostgreSQL, including deliveries, ingredient importing and database integration.",
-      "Created educational games on disaster risk management with React, Node.js, Redux, MongoDB, Unity and SASS, playable on mobile and desktop.",
-      "Developed the UI designs and game logic; maintained websites while building project management, research and teamwork skills.",
-    ],
-  },
-  {
     id: "connectos",
     company: "Connect OS",
-    title: "Software Developer, Front End",
-    period: "Jan 2020 – Nov 2020",
+    title: "Junior Software Engineer, Front End",
+    period: "Jan 2021 – Nov 2022",
 
     summary: "Reports, i18n and an e-commerce ring builder.",
     bullets: [
       "Built reports for several modules, including payments, visitors and inspectors.",
       "Added internationalization (i18n) for multilingual support and designed a UI/UX job flow that generates about $700 a day in cash flow for the company.",
       "Developed a live website for choosing and buying rings by size, color and style, with Stripe payments and a mailing system for order fulfillment.",
+    ],
+  },
+  {
+    id: "rp",
+    company: "RP INNOTECH",
+    title: "Software Developer Engineer (Part-time)",
+    period: "Oct 2020 – Nov 2021",
+
+    summary: "CMS/POS with Ruby on Rails and disaster-risk education games.",
+    bullets: [
+      "Built a CMS with point-of-sale features for delivering goods using Ruby on Rails, SCSS, PUG and PostgreSQL, including deliveries, ingredient importing and database integration.",
+      "Created educational games on disaster risk management with React, Node.js, Redux, MongoDB, Unity and SASS, playable on mobile and desktop.",
+      "Developed the UI designs and game logic; maintained websites while building project management, research and teamwork skills.",
     ],
   },
 ];
@@ -196,7 +207,7 @@ export const mentorship = [
 
 export const education = {
   school: "New Era University",
-  degree: "BS Computer Science — AI/ML, NLP Specialization",
+  degree: "Bachelor of Science in Computer Science (specialization: AI/ML and NLP)",
   period: "Jul 2019 – Apr 2023",
   location: "Quezon City, PH",
 };
@@ -645,3 +656,47 @@ export function describeNode(id: string): NodeContext | null {
     related,
   };
 }
+
+export interface Work {
+  name: string;
+  url: string;
+  lang: string;
+  text: string;
+}
+
+/** Public repositories, described using each repo's own description. */
+export const selectedWork: Work[] = [
+  {
+    name: "pdf-engine",
+    url: "https://github.com/Lands-Horizon-Corp/pdf-engine",
+    lang: "Rust · WebAssembly",
+    text: "HTML to PDF in the browser and Node.js: Rust + WebAssembly, no server, no Chromium. Powers the résumé download on this site.",
+  },
+  {
+    name: "clarion-go",
+    url: "https://github.com/Lands-Horizon-Corp/clarion-go",
+    lang: "Go",
+    text: "A Go library and CLI for reading legacy Clarion (.DAT) databases.",
+  },
+  {
+    name: "malstring",
+    url: "https://github.com/Lands-Horizon-Corp/malstring",
+    lang: "Go",
+    text: "Lightweight library that detects malicious or unsafe strings such as SQL injection, XSS and path traversal.",
+  },
+  {
+    name: "numi18n",
+    url: "https://github.com/Lands-Horizon-Corp/numi18n",
+    lang: "Go",
+    text: "Converts numerical values, including decimals, into written words, with currency formatting.",
+  },
+  {
+    name: "golang-filtering",
+    url: "https://github.com/Lands-Horizon-Corp/golang-filtering",
+    lang: "Go",
+    text: "Secure and efficient data filtering with sanitization and hybrid DB/memory support.",
+  },
+];
+
+export const roleOverlapNote =
+  "I started Lands Horizon in Nov 2020 while studying and working at other companies (part-time at RP INNOTECH, then Connect OS), so its dates overlap with those roles.";

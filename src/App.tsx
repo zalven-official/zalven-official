@@ -9,6 +9,7 @@ import { ModeToggle } from "@/lib/mode";
 import { EducationBlock, ResearchGrid } from "@/components/more-sections";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
+import { SelectedWork } from "@/components/selected-work";
 import { SkillsMarquee } from "@/components/skills-marquee";
 import { Starfield } from "@/components/starfield";
 
@@ -53,7 +54,11 @@ export function App() {
         <Experience />
       </Section>
 
-      <Section id="faq" index="04" title="FAQ">
+      <Section id="work" index="04" title="Selected work">
+        <SelectedWork />
+      </Section>
+
+      <Section id="faq" index="05" title="FAQ">
         <Faq />
       </Section>
 
