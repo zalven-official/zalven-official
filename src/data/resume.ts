@@ -121,6 +121,7 @@ export const roles: Role[] = [
     location: "Quezon City, PH",
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
+      "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
