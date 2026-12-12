@@ -122,6 +122,8 @@ export const roles: Role[] = [
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
       "Stepped down as tech lead in May 2026 and handed the work over; the company is still running and I have advised the team since.",
+      "Led a team of about 10 people, including myself.",
+      "Production users include tellers and accountants working day to day, and loan processing, on top of the registered cooperative members.",
       "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders and used for team and operations. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
