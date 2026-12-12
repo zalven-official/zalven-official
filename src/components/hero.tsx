@@ -63,12 +63,7 @@ export function Hero() {
       </p>
 
       <div className="mt-7 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:1.5s]">
-        <a href="#graph" className={`${ctaClass} max-sm:hidden`}>
-          Explore my work
-          <ArrowRight aria-hidden className="size-4" />
-        </a>
-        {/* phones don't get the knowledge graph, so this goes to the next section */}
-        <a href="#skills" className={`${ctaClass} sm:hidden`}>
+        <a href="#graph" className={ctaClass}>
           Explore my work
           <ArrowRight aria-hidden className="size-4" />
         </a>
