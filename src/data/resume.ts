@@ -2,7 +2,7 @@ export const profile = {
   name: "Zalven Dayao",
   email: "zalvendayao888@gmail.com",
   github: "https://github.com/zalven-official",
-  linkedin: "", // add the profile URL here and a LinkedIn icon appears automatically
+  linkedin: "https://www.linkedin.com/in/zalven-dayao-6a2480433/",
   phone: "+639916171081",
   whatsapp: "https://wa.me/639916171081",
   viber: "viber://chat?number=%2B639916171081",
