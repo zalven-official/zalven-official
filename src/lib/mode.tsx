@@ -67,7 +67,7 @@ const OPTIONS = [
 export function ModeToggle() {
   const { mode, setMode } = useMode();
   return (
-    <fieldset className="fixed right-3 bottom-3 z-50 m-0 flex min-w-0 rounded-full border border-border bg-background/70 p-0.5 text-xs shadow-lg shadow-black/30 backdrop-blur-md sm:top-3 sm:bottom-auto">
+    <fieldset className="fixed right-3 bottom-3 z-50 m-0 flex min-w-0 rounded-full border border-border bg-background/70 p-0.5 text-xs shadow-lg shadow-black/30 backdrop-blur-md">
       <legend className="sr-only">Reading mode</legend>
       {OPTIONS.map(([id, label, Icon]) => (
         <button
