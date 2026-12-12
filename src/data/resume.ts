@@ -121,8 +121,9 @@ export const roles: Role[] = [
     location: "Quezon City, PH",
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
+      "Handed Lands Horizon over in May 2026; the company is still running.",
       "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
-      "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders. The platform grew to nearly 100,000 registered cooperative members.",
+      "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders and used for team and operations. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
       "Custom CQRS split between WriteDB and ReadDB, with Debezium and Kafka streaming changes into ClickHouse for faster reads.",
@@ -156,7 +157,7 @@ export const roles: Role[] = [
     location: "Pangasinan, PH",
     summary: "Go backend for a multiplayer mobile game.",
     bullets: [
-      "Contributed to a mobile game that reached 100,000+ Android downloads during my time there, with about 2,000 daily active users, before I left.",
+      "Contributed to a mobile game that reached 100,000+ Android downloads during my time there, with about 2,000 daily active users (measured with Grafana and SQL), before I left.",
       "Go backend for real-time multiplayer: client prediction and room servers integrated with Unity, handling player movement and map data.",
       "Tuned NoSQL performance with indexing and sharding for faster queries and better scalability.",
       "RESTful CRUD APIs in Go, microservices, load balancing, and NGINX deployment on in-office servers.",
@@ -709,4 +710,4 @@ export const selectedWork: Work[] = [
 ];
 
 export const roleOverlapNote =
-  "I started Lands Horizon in Nov 2020 while studying and working at other companies (part-time at RP INNOTECH, then Connect OS), so its dates overlap with those roles.";
+  "I started Lands Horizon in Nov 2020 while studying and working at other companies (part-time at RP INNOTECH, then Connect OS), so its dates overlap with those roles. The outside work was allowed and disclosed to my employers.";
