@@ -76,8 +76,8 @@ export const stats = [
   {
     value: 50,
     suffix: "%",
-    label: "Server overhead cut",
-    note: "architecture cut while scaling, Lands Horizon",
+    label: "Infrastructure cost cut",
+    note: "whole architecture, incl. storage, at Lands Horizon",
   },
   { value: 5, suffix: "+", label: "Years building startups", note: "founder since Nov 2020" },
 ];
@@ -122,7 +122,7 @@ export const roles: Role[] = [
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders. The platform grew to nearly 100,000 registered cooperative members.",
-      "Cut server overhead by 50% while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
+      "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
       "Custom CQRS split between WriteDB and ReadDB, with Debezium and Kafka streaming changes into ClickHouse for faster reads.",
       "Financial modules (ledger, vouchers, loans, interest accrual) on shopspring/decimal plus the numi18n library.",
@@ -476,7 +476,7 @@ export const skillNotes: Record<string, string> = {
   TypeScript:
     "Typed front-end and tooling work: the Snake AI project and the typed browser and Node packages of pdf-engine.",
   PostgreSQL:
-    "System-of-record database for banking at Lands Horizon (ACID, read/write split through CQRS; an earlier design sharded it with Citus by branch id behind PgBouncer), plus 9News services and the RP INNOTECH CMS.",
+    "System-of-record database for banking at Lands Horizon (ACID, read/write split through CQRS; the write database scales through Citus sharding by branch id behind PgBouncer), plus 9News services and the RP INNOTECH CMS.",
   Valkey:
     "Distributed idempotency keys, rate limiting and transaction locks for the banking platform at Lands Horizon (an earlier version ran on a Redis Sentinel cluster).",
   Kafka:
