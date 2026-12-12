@@ -53,8 +53,12 @@ export const faq: { q: string; a: string }[] = [
     a: "Yes. He has tutored and mentored students from New Era University, OLFU, AMA, Isabela State University and the University of Makati on research and coding interviews, and has been a guest speaker on version control, machine learning and agentic workflows.",
   },
   {
-    q: "Are references available?",
-    a: "Yes, references from his recent work are available on request.",
+    q: "Are references and proof of employment available?",
+    a: "Yes, on request. References from his recent work are available, and a certificate of employment signed by the Lands Horizon chairman can be shared privately because it is confidential.",
+  },
+  {
+    q: 'Is the older GitHub account "zalven" his?',
+    a: 'Yes. "zalven" is his earlier GitHub account from his student years (2019). He can no longer sign in because the email it used was deactivated, so its bio ("3rd year computer science student") is out of date. His current account is zalven-official.',
   },
   {
     q: "How can I contact Zalven?",
