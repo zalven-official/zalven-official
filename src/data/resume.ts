@@ -26,7 +26,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What is Zalven working on now?",
-    a: "Since May 2026 he has been a Backend Software Engineer (Go) at Tata Consultancy Services on the 9News Australia account, building a subscription and entitlement engine (Zuora, Salesforce CPQ), identity flows (Auth0, SAP Gigya) and Kafka-based services on Kubernetes.",
+    a: "Since May 2026 he has been a Backend Software Engineer (Go) at Tata Consultancy Services on the 9News Australia account, maintaining Go services, fixing bugs, resolving Snyk security tickets and working on Zuora billing (invoice history and PDF invoice download).",
   },
   {
     q: "What is Lands Horizon?",
@@ -51,6 +51,10 @@ export const faq: { q: string; a: string }[] = [
   {
     q: "Does he mentor or give talks?",
     a: "Yes. He has tutored and mentored students from New Era University, OLFU, AMA, Isabela State University and the University of Makati on research and coding interviews, and has been a guest speaker on version control, machine learning and agentic workflows.",
+  },
+  {
+    q: "Are references available?",
+    a: "Yes, references from his recent work are available on request.",
   },
   {
     q: "How can I contact Zalven?",
@@ -106,10 +110,9 @@ export const roles: Role[] = [
     current: true,
     summary: "Go backend for digital media, subscriptions and identity.",
     bullets: [
-      "High-concurrency Go services with Uber Fx, PostgreSQL and distributed caching for 9News Australia.",
-      "Unified subscription and entitlement engine for B2B and B2C, integrating Zuora and Salesforce CPQ.",
-      "CIAM and auth pipelines with Auth0 and SAP Gigya: identity federation, session validation, KYC flows.",
-      "Kafka event-driven messaging, Unleash progressive rollouts, Snyk remediation, Datadog Watchdog and Grafana monitoring on Kubernetes.",
+      "Maintain and extend existing Go services (Uber Fx, PostgreSQL) for 9News Australia, following the established codebase and fixing bugs.",
+      "Resolve security tickets raised by Snyk across the codebase and its dependencies.",
+      "Zuora billing and subscriptions: invoice history and PDF invoice download.",
     ],
   },
   {
@@ -123,10 +126,12 @@ export const roles: Role[] = [
     bullets: [
       "Stepped down as tech lead in May 2026 and handed the work over; the company is still running and I have advised the team since.",
       "Led a team of about 10 people, including myself.",
-      "Production users include tellers and accountants working day to day, and loan processing, on top of the registered cooperative members.",
+      "Used at more than 20 branches across the Philippines. Active day-to-day users are about 1% of the registered members, mostly accountants and branch operators, including loan processing.",
       "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders and used for team and operations. The platform grew to nearly 100,000 registered cooperative members.",
-      "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
+      "Cut infrastructure cost by at least 50% (from about US$1,000 to US$255–500 a month) while scaling to thousands of transactions. The biggest savings came from file compression, storage and custom services written in Rust, plus cheaper providers, SQL analysis, zero-copy data, Debezium, cursor-based queries, ParadeDB and CQRS.",
+      "Double-entry ledger: debits and credits must balance or the system rejects the entry, across cash on hand, accounts receivable, deposits and other accounts. Ledgers are never deleted; human mistakes are fixed with reversal entries and failed transactions roll back.",
+      "Money movement uses Citus row locking (SELECT ... FOR UPDATE) and idempotent client-to-server requests to prevent duplicates.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
       "Custom CQRS split between WriteDB and ReadDB, with Debezium and Kafka streaming changes into ClickHouse for faster reads.",
       "Financial modules (ledger, vouchers, loans, interest accrual) on shopspring/decimal plus the numi18n library.",
@@ -294,7 +299,7 @@ export const projects: Project[] = [
   {
     id: "proj-pdf",
     label: "pdf-engine",
-    text: "Open-source HTML-to-PDF engine from Lands Horizon: one Rust layout engine compiled to WebAssembly for browsers and native for Node, Electron, Tauri, Docker and the CLI. Real vector text, templates, Markdown, LaTeX math, PDF/A, encryption and ESC/POS receipt printing, with TypeScript types. Built using Multithreading and Web Workers.",
+    text: "Open-source HTML-to-PDF engine from Lands Horizon. I built the Rust and WebAssembly integration (rendering API, templating, browser client, image and font handling) on top of Fulgur, Blitz, Stylo, Taffy, Parley and Krilla, for browsers and native Node, Electron, Tauri, Docker and the CLI. Real vector text, templates, Markdown, LaTeX math, PDF/A, encryption and ESC/POS receipt printing, with TypeScript types. Built using Multithreading and Web Workers.",
   },
   {
     id: "proj-library",
@@ -475,7 +480,7 @@ export const graphLinks: [string, string][] = [
 
 /** One line of "what I actually did with it", shown first in a skill's graph popup. */
 export const skillNotes: Record<string, string> = {
-  Go: "Main backend language: the core banking engine at Lands Horizon (Hertz + Uber Fx), real-time game servers at EGC, and the subscription and identity services at 9News.",
+  Go: "Main backend language: the core banking engine at Lands Horizon (Hertz + Uber Fx), real-time game servers at EGC, and Go services at 9News.",
   Rust: "Internal libraries for strict currency precision, WebSocket processing and fast financial report generation at Lands Horizon, and the layout engine inside pdf-engine.",
   TypeScript:
     "Typed front-end and tooling work: the Snake AI project and the typed browser and Node packages of pdf-engine.",
@@ -484,23 +489,18 @@ export const skillNotes: Record<string, string> = {
   Valkey:
     "Distributed idempotency keys, rate limiting and transaction locks for the banking platform at Lands Horizon (an earlier version ran on a Redis Sentinel cluster).",
   Kafka:
-    "Event backbone for critical flows at Lands Horizon (multi-topic replication, schema governance, idempotent processing with franz-go) and asynchronous service-to-service messaging at 9News.",
+    "Event backbone for critical flows at Lands Horizon (multi-topic replication, schema governance, idempotent processing with franz-go) and part of the 9News service stack.",
   Kubernetes:
-    "Runs and monitors production workloads at 9News alongside Datadog Watchdog and Grafana; part of the cloud and infrastructure context-switching at Lands Horizon.",
+    "Part of the production stack at 9News and the cloud and infrastructure context-switching at Lands Horizon.",
   Docker:
     "Packages services everywhere: Lands Horizon, FastAPI microservices on EC2 at MultiplAI, 9News workloads, and the published pdf-engine server image.",
-  Auth0:
-    "Authentication provider behind subscriber sign-in at 9News, working next to SAP Gigya for identity federation.",
-  "SAP Gigya":
-    "Customer identity (CIAM) at 9News: unified subscriber identity, session validation and compliance-driven KYC flows.",
-  Zuora:
-    "Billing for the 9News entitlement engine: multi-seat corporate invoicing (B2B) and recurring consumer paywalls (B2C).",
-  "Salesforce CPQ":
-    "Quote-to-cash at 9News: corporate quotes and contracts flowing into the subscription and entitlement engine.",
-  Unleash:
-    "Feature flags for controlled, progressive rollouts and zero-downtime releases at 9News.",
-  Snyk: "Prioritizing and fixing vulnerability tickets across codebases and container dependencies at 9News.",
-  Datadog: "Datadog Watchdog for anomaly detection on production services at 9News.",
+  Auth0: "Authentication provider in the 9News stack, where I work alongside it.",
+  "SAP Gigya": "Customer identity platform in the 9News stack, where I work alongside it.",
+  Zuora: "Billing at 9News: I work on invoice history and PDF invoice download.",
+  "Salesforce CPQ": "Part of the 9News billing stack, where I work alongside it.",
+  Unleash: "Feature flags used for progressive rollouts in the 9News stack.",
+  Snyk: "Resolving the security tickets Snyk raises across codebases and dependencies at 9News.",
+  Datadog: "Part of the production monitoring stack at 9News.",
   Grafana:
     "Dashboards and alerting: a core part of the LGTM stack at Lands Horizon and production monitoring at 9News.",
   OpenTelemetry:
@@ -683,7 +683,7 @@ export const selectedWork: Work[] = [
     name: "pdf-engine",
     url: "https://github.com/Lands-Horizon-Corp/pdf-engine",
     lang: "Rust · WebAssembly",
-    text: "HTML to PDF in the browser and Node.js: Rust + WebAssembly, no server, no Chromium. Powers the résumé download on this site.",
+    text: "HTML to PDF in the browser and Node.js: Rust + WebAssembly, no server, no Chromium, built on Fulgur. 928 npm downloads in the last month and 4,021 Docker pulls (Dec 2026); powers the résumé download on this site.",
   },
   {
     name: "clarion-go",
