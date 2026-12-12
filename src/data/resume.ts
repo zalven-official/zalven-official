@@ -124,7 +124,7 @@ export const roles: Role[] = [
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut server overhead by 50% while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
-      "Custom CQRS split between WriteDB and ReadDB, with application-level projections instead of CDC pipelines.",
+      "Custom CQRS split between WriteDB and ReadDB, with application-level projections alongside Debezium change streaming.",
       "Financial modules (ledger, vouchers, loans, interest accrual) on shopspring/decimal plus the numi18n library.",
       "In-house resilience framework: circuit breakers, request coalescing, Valkey idempotency locks, Asynq queues, franz-go Kafka.",
       "OpenTelemetry and the LGTM stack with Pyroscope profiling; PASETO v4, Argon2id and AES-GCM security.",
@@ -240,7 +240,7 @@ export const skillGroups = [
     ],
   },
   {
-    label: "Also used in production",
+    label: "Familiar",
     items: [
       "Hertz",
       "Uber Fx",
@@ -504,7 +504,7 @@ export const skillNotes: Record<string, string> = {
   Asynq: "Background jobs, scheduled cron tasks and dead-letter queues in Go at Lands Horizon.",
   PASETO:
     "Token format for Lands Horizon's in-house authentication, alongside Argon2id password hashing, AES-GCM encrypted sessions and multi-device revocation.",
-  CQRS: "Commands go to the write database and reads to a separate read database, keeping heavy financial reporting off the transaction path at Lands Horizon; built with application-level projections (an earlier design streamed changes with Debezium into ClickHouse).",
+  CQRS: "Commands go to the write database and reads to a separate read database, keeping heavy financial reporting off the transaction path at Lands Horizon; built with application-level projections alongside Debezium change streaming.",
   "Uber Fx": "Dependency injection and module wiring for Go services at Lands Horizon and 9News.",
   Python:
     "AI and ML language: LLM services at MultiplAI, the research models, Flask forecasting and the Django translator in the early Lands Horizon years, and what I teach while mentoring.",
