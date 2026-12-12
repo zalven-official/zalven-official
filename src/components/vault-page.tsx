@@ -166,7 +166,7 @@ function VaultRow({ item: it }: { item: VaultItem }) {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-wave-light underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1 text-link underline-offset-4 hover:underline"
                 >
                   {label} <ExternalLink aria-hidden className="size-3" />
                 </a>
@@ -307,7 +307,7 @@ export function VaultPage() {
       <div className="space-y-6">
         {data.sections.map((s) => (
           <details key={s.title} open className="group/section">
-            <summary className="mb-3 flex cursor-pointer list-none items-center gap-2 font-mono text-sm tracking-widest text-primary-foreground/70 uppercase [&::-webkit-details-marker]:hidden">
+            <summary className="mb-3 flex cursor-pointer list-none items-center gap-2 font-mono text-sm tracking-widest text-primary-foreground/85 uppercase [&::-webkit-details-marker]:hidden">
               <ChevronDown
                 aria-hidden
                 className="size-4 transition-transform group-not-open/section:-rotate-90"

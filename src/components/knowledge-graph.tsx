@@ -296,7 +296,7 @@ export function KnowledgeGraph() {
         );
         if (clash && !must) continue;
         placed.push(box);
-        ctx.globalAlpha = lit(n) ? 1 : 0.22;
+        ctx.globalAlpha = lit(n) ? 1 : 0.35;
         ctx.fillStyle = "#fff";
         ctx.fillText(n.label, n.x, y);
       }
@@ -442,7 +442,7 @@ export function KnowledgeGraph() {
               {ctx.bullets.slice(0, 5).map((b) => (
                 <li
                   key={b}
-                  className="relative pl-3.5 before:absolute before:left-0 before:text-wave-light before:content-['▪']"
+                  className="relative pl-3.5 before:absolute before:left-0 before:text-link before:content-['▪']"
                 >
                   {b}
                 </li>

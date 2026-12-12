@@ -51,13 +51,14 @@ export function Hero() {
 
       <div className="animate-rise [animation-delay:1.1s]">
         <p className="text-xl font-medium text-white sm:text-2xl">Backend Software Engineer</p>
-        <p className="mt-1 font-mono text-sm tracking-wide text-wave-light brightness-150 sm:text-base">
+        <p className="mt-1 font-mono text-sm tracking-wide text-link sm:text-base">
           Go · Rust · distributed systems · AI tooling
         </p>
       </div>
 
       <p className="mt-4 max-w-xl animate-rise text-sm text-balance text-muted-foreground [animation-delay:1.3s] sm:text-base">
-        Founder of Lands Horizon. Built a digital banking platform for ~200K users with billions of ledgers
+        Founder of Lands Horizon. Built a digital banking platform for ~200K users with billions of
+        ledgers
       </p>
 
       <div className="mt-7 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:1.5s]">
@@ -80,7 +81,7 @@ export function Hero() {
       <a
         href="#graph"
         aria-label="Scroll down"
-        className="absolute bottom-[23svh] left-1/2 hidden -translate-x-1/2 animate-rise flex-col items-center gap-1 text-[0.65rem] tracking-[0.3em] text-muted-foreground uppercase [animation-delay:2s] sm:flex"
+        className="absolute bottom-[23svh] left-1/2 hidden -translate-x-1/2 animate-rise flex-col items-center gap-1 text-xs tracking-[0.3em] text-muted-foreground uppercase [animation-delay:2s] sm:flex"
       >
         Scroll
         <span aria-hidden className="relative h-8 w-px overflow-hidden bg-border">

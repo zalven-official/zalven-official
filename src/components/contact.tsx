@@ -49,7 +49,7 @@ export function Contact() {
         href="#/vault"
         aria-label="Private documents (password required)"
         title="Private"
-        className="mx-auto mt-8 flex w-fit rounded-full p-2 text-muted-foreground/60 transition-colors hover:bg-wave/40 hover:text-foreground"
+        className="mx-auto mt-8 flex w-fit rounded-full p-2 text-muted-foreground transition-colors hover:bg-wave/40 hover:text-foreground"
       >
         <Lock aria-hidden className="size-4" />
       </a>

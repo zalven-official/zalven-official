@@ -46,7 +46,7 @@ export function EducationBlock() {
           {mentorship.map((m) => (
             <li
               key={m}
-              className="relative pl-4 before:absolute before:left-0 before:text-wave-light before:content-['▪']"
+              className="relative pl-4 before:absolute before:left-0 before:text-link before:content-['▪']"
             >
               {m}
             </li>

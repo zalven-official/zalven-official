@@ -74,6 +74,7 @@ export function ModeToggle() {
           key={id}
           type="button"
           aria-pressed={mode === id}
+          aria-label={`${label} mode`}
           title={`${label} mode`}
           onClick={() => setMode(id)}
           className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors ${
@@ -81,7 +82,7 @@ export function ModeToggle() {
           }`}
         >
           <Icon aria-hidden className="size-4" />
-          <span className={mode === id ? undefined : "max-sm:hidden"}>{label}</span>
+          <span className="max-sm:hidden">{label}</span>
         </button>
       ))}
     </fieldset>
