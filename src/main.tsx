@@ -4,9 +4,29 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { ModeProvider } from "./lib/mode";
 
-const App = lazy(() => import("./App").then((m) => ({ default: m.App })));
-const VaultPage = lazy(() =>
-  import("@/components/vault-page").then((m) => ({ default: m.VaultPage })),
+/**
+ * A deploy replaces every hashed file, so a cached page can ask for one that is gone and stay blank.
+ * Reload once to get the new page.
+ */
+function load<T>(chunk: () => Promise<T>): () => Promise<T> {
+  return () =>
+    chunk().then(
+      (module) => {
+        sessionStorage.removeItem("reloaded");
+        return module;
+      },
+      (error: unknown) => {
+        if (sessionStorage.getItem("reloaded")) throw error;
+        sessionStorage.setItem("reloaded", "1");
+        location.reload();
+        return new Promise<T>(() => {});
+      },
+    );
+}
+
+const App = lazy(load(() => import("./App").then((m) => ({ default: m.App }))));
+const VaultPage = lazy(
+  load(() => import("@/components/vault-page").then((m) => ({ default: m.VaultPage }))),
 );
 
 // the hidden page lives at #/vault and is not linked from anywhere

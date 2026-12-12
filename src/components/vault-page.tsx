@@ -234,7 +234,8 @@ export function VaultPage() {
     const time = Date.now();
     setNow(time);
     setLeft(remaining);
-    setLockedUntil(time + retryAfter * 1000);
+    // 0 means not locked: no countdown, so the message and the counter stay on screen
+    setLockedUntil(retryAfter > 0 ? time + retryAfter * 1000 : 0);
   }
 
   // the server remembers attempts, so a reload comes back to the same countdown
