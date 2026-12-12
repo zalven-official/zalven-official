@@ -7,6 +7,10 @@
 
 <!-- Introduction -->
 <p align="center">
+  <b><a href="https://zalven-official.github.io/zalven-official/">Portfolio</a></b> · <a href="https://www.linkedin.com/in/zalven-dayao-6a2480433/">LinkedIn</a>
+</p>
+
+<p align="center">
   👋 Hi, I'm <strong>Zalven Dayao</strong> — Backend Engineer specializing in distributed systems, scalable architecture & high-performance APIs
 </p>
 

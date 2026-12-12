@@ -5,11 +5,14 @@ import {
   faq,
   mentorship,
   profile,
+  projects,
   publication,
   research,
   roles,
+  selectedWork,
   site,
   skillGroups,
+  stats,
 } from "../src/data/resume";
 
 const URL_ = (process.env.SITE_URL ?? site.url).replace(/\/?$/, "/");
@@ -18,6 +21,11 @@ const esc = (s: string) =>
 
 const sameAs = [profile.github, profile.linkedin].filter(Boolean);
 const skills = skillGroups.flatMap((g) => g.items);
+/** Every deploy is an update, so the build date is the last modification date. */
+const UPDATED = new Date().toISOString().slice(0, 10);
+const highlights = stats.map(
+  (s) => `${s.prefix ?? ""}${s.value}${s.suffix ?? ""} ${s.label.toLowerCase()} (${s.note})`,
+);
 
 function jsonLd() {
   const person = {
@@ -37,7 +45,12 @@ function jsonLd() {
     knowsAbout: skills,
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
     worksFor: { "@type": "Organization", name: "Tata Consultancy Services" },
-    founder: { "@id": `${URL_}#lands-horizon` },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: site.headline,
+      occupationLocation: { "@type": "Country", name: site.location.countryName },
+      skills: skills.join(", "),
+    },
   };
   return {
     "@context": "https://schema.org",
@@ -56,6 +69,7 @@ function jsonLd() {
         url: URL_,
         name: site.title,
         description: site.description,
+        dateModified: UPDATED,
         mainEntity: { "@id": `${URL_}#person` },
         isPartOf: { "@id": `${URL_}#website` },
         primaryImageOfPage: { "@type": "ImageObject", url: `${URL_}og-image.png` },
@@ -68,14 +82,18 @@ function jsonLd() {
         url: "https://github.com/Lands-Horizon-Corp",
         founder: { "@id": `${URL_}#person` },
       },
-      {
+      ...selectedWork.map((w) => ({
         "@type": "SoftwareSourceCode",
-        name: "pdf-engine",
-        codeRepository: "https://github.com/Lands-Horizon-Corp/pdf-engine",
-        programmingLanguage: "Rust",
-        license: "https://opensource.org/licenses/MIT",
-        author: { "@id": `${URL_}#person` },
-      },
+        name: w.name,
+        description: w.text,
+        codeRepository: w.url,
+        programmingLanguage: w.lang,
+        // only claim authorship for personal repositories and pdf-engine; the rest belong to the company
+        ...(w.name === "pdf-engine" || w.url.startsWith(`${profile.github}/`)
+          ? { author: { "@id": `${URL_}#person` } }
+          : { publisher: { "@id": `${URL_}#lands-horizon` } }),
+        ...(w.name === "pdf-engine" ? { license: "https://opensource.org/licenses/MIT" } : {}),
+      })),
       {
         "@type": "FAQPage",
         "@id": `${URL_}#faq`,
@@ -99,11 +117,16 @@ function fallbackHtml() {
 ${roles.map((r) => `<h3>${esc(r.title)}, ${esc(r.company)} (${esc(r.period)})</h3><ul>${r.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`).join("\n")}
 <h2>Skills</h2>
 ${skillGroups.map((g) => `<p><strong>${esc(g.label)}:</strong> ${esc(g.items.join(", "))}</p>`).join("\n")}
+<h2>Highlights</h2><ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+<h2>Open source</h2><ul>${selectedWork.map((w) => `<li><a href="${esc(w.url)}">${esc(w.name)}</a> (${esc(w.lang)}): ${esc(w.text)}</li>`).join("")}</ul>
+<h2>Education</h2><p>${esc(education.degree)}, ${esc(education.school)} (${esc(education.period)})</p>
+<h2>Mentorship and talks</h2><ul>${mentorship.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+<h2>Publication</h2><p>${esc(publication)}</p>
 <h2>Research</h2><ul>${research.map((r) => `<li>${esc(r.title)} — ${esc(r.text)}</li>`).join("")}</ul>
 <h2>Frequently asked questions</h2>
 ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n")}
 <h2>Contact</h2>
-<p><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.github)}">GitHub</a></p>
+<p><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.github)}">GitHub</a> · <a href="${esc(profile.linkedin)}">LinkedIn</a></p>
 </main>
 </div>`;
 }
@@ -119,6 +142,22 @@ Personal portfolio of ${profile.name}. All content below is first-party and fact
 - [Portfolio](${URL_}): experience, skills, research, mentorship, FAQ
 - [Full text for LLMs](${URL_}llms-full.txt): complete résumé in Markdown
 
+## Experience
+${roles.map((r) => `- ${r.title}, ${r.company} (${r.period}): ${r.summary}`).join("\n")}
+
+## Highlights
+${highlights.map((h) => `- ${h}`).join("\n")}
+
+## Skills
+${skillGroups.map((g) => `- ${g.label}: ${g.items.join(", ")}`).join("\n")}
+
+## Open source
+${selectedWork.map((w) => `- [${w.name}](${w.url}): ${w.text}`).join("\n")}
+
+## Education and publication
+- ${education.degree}, ${education.school} (${education.period})
+- ${publication}
+
 ## Links
 - [GitHub](${profile.github})
 ${profile.linkedin ? `- [LinkedIn](${profile.linkedin})\n` : ""}- Email: ${profile.email}
@@ -133,6 +172,7 @@ function llmsFull() {
 
 ${site.description}
 
+Last updated: ${UPDATED}
 Location: ${site.location.city}, ${site.location.countryName}
 Contact: ${profile.email} · ${profile.github}
 
@@ -143,12 +183,21 @@ ${profile.bio}
 ${roles
   .map(
     (r) =>
-      `### ${r.title} — ${r.company} (${r.period})\n${r.location}\n${r.bullets.map((b) => `- ${b}`).join("\n")}`,
+      `### ${r.title} — ${r.company} (${r.period})\n${r.location ? `${r.location}\n` : ""}${r.bullets.map((b) => `- ${b}`).join("\n")}`,
   )
   .join("\n\n")}
 
 ## Skills
 ${skillGroups.map((g) => `- **${g.label}:** ${g.items.join(", ")}`).join("\n")}
+
+## Highlights
+${highlights.map((h) => `- ${h}`).join("\n")}
+
+## Open source
+${selectedWork.map((w) => `- [${w.name}](${w.url}) (${w.lang}): ${w.text}`).join("\n")}
+
+## Other projects
+${projects.map((x) => `- **${x.label}:** ${x.text}`).join("\n")}
 
 ## Research
 ${research.map((r) => `- **${r.title}:** ${r.text}`).join("\n")}
@@ -194,6 +243,7 @@ export function seo(): Plugin {
               title: "LLM-readable summary",
             },
           },
+          ...sameAs.map((href) => ({ tag: "link", attrs: { rel: "me", href } })),
           { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
           { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
           meta({ property: "og:type", content: "profile" }),
@@ -234,7 +284,7 @@ export function seo(): Plugin {
       emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${URL_}sitemap.xml\n`);
       emit(
         "sitemap.xml",
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${URL_}</loc><changefreq>monthly</changefreq><priority>1.0</priority></url></urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${URL_}</loc><lastmod>${UPDATED}</lastmod></url></urlset>\n`,
       );
     },
     configureServer(server) {

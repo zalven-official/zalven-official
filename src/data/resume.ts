@@ -14,7 +14,7 @@ export const site = {
   title: "Zalven Dayao — Backend Software Engineer (Go, Rust) · Portfolio",
   headline: "Backend Software Engineer",
   description:
-    "Portfolio of Zalven Dayao, a backend software engineer from Quezon City, Philippines and founder of Lands Horizon. Go, Rust, distributed systems, fintech and AI tooling.",
+    "Zalven Dayao, backend software engineer (Go, Rust) in Quezon City, Philippines and founder of Lands Horizon. Distributed systems, fintech and AI tooling.",
   location: { city: "Quezon City", country: "PH", countryName: "Philippines" },
 };
 

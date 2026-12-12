@@ -34,7 +34,7 @@ export function Hero() {
       </p>
 
       <h1
-        aria-label="Zalven"
+        aria-label="Zalven Dayao"
         data-curse
         className="my-2 flex font-display text-[clamp(4.25rem,15vw,10.5rem)] leading-[0.95] drop-shadow-[0_0_32px_rgba(140,196,230,0.4)]"
       >
