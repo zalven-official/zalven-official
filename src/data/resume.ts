@@ -30,7 +30,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What is Lands Horizon?",
-    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform grew to nearly 100,000 cooperative members after raising ₱2,000,000 (Philippine pesos) from investors, with a Go banking engine built for ACID compliance, plus Rust libraries and an OpenTelemetry-based observability stack.",
+    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform grew to nearly 100,000 registered cooperative members after the three co-founders raised ₱2,000,000 (Philippine pesos) from investors, with a Go banking engine built for ACID compliance, plus Rust libraries and an OpenTelemetry-based observability stack.",
   },
   {
     q: "What is pdf-engine?",
@@ -70,14 +70,14 @@ export const stats = [
     value: 100,
     prefix: "~",
     suffix: "K",
-    label: "Cooperative members",
+    label: "Registered members",
     note: "members on the Lands Horizon platform",
   },
   {
     value: 50,
     suffix: "%",
     label: "Server overhead cut",
-    note: "reported by Lands Horizon, own measure",
+    note: "architecture cut while scaling, Lands Horizon",
   },
   { value: 5, suffix: "+", label: "Years building startups", note: "founder since Nov 2020" },
 ];
@@ -88,6 +88,8 @@ export interface Role {
   title: string;
   period: string;
   location?: string;
+  /** Employment type, shown next to the dates (only set where confirmed). */
+  type?: string;
   current?: boolean;
   summary: string;
   bullets: string[];
@@ -96,6 +98,7 @@ export interface Role {
 export const roles: Role[] = [
   {
     id: "tcs",
+    type: "Full-time",
     company: "Tata Consultancy Services — 9News Australia",
     title: "Backend Software Engineer (Go)",
     period: "May 2026 – Present",
@@ -111,13 +114,15 @@ export const roles: Role[] = [
   },
   {
     id: "lands",
+    type: "Founder",
     company: "Lands Horizon",
     title: "Software Lead Architect, Team Lead & Founder",
     period: "Nov 2020 – May 2026",
     location: "Quezon City, PH",
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
-      "Raised ₱2,000,000 (Philippine pesos) from investors; the platform grew to nearly 100,000 cooperative members, and server overhead was cut by 50%.",
+      "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders. The platform grew to nearly 100,000 registered cooperative members.",
+      "Cut server overhead by 50% while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
       "Custom CQRS split between WriteDB and ReadDB, with application-level projections instead of CDC pipelines.",
       "Financial modules (ledger, vouchers, loans, interest accrual) on shopspring/decimal plus the numi18n library.",
@@ -128,6 +133,7 @@ export const roles: Role[] = [
   },
   {
     id: "ai",
+    type: "Contract / consultant",
     company: "MultiplAI and GenAI Labs",
     title: "AI Consultant and ML Specialist",
     period: "Dec 2023 – Apr 2025",
@@ -142,13 +148,14 @@ export const roles: Role[] = [
   },
   {
     id: "egc",
+    type: "Full-time",
     company: "EGC Unreal Technology",
     title: "Backend Software Developer (Mentorship and Startup)",
     period: "Nov 2022 – Dec 2023",
     location: "Pangasinan, PH",
     summary: "Go backend for a multiplayer mobile game.",
     bullets: [
-      "Contributed to a mobile game with 100,000+ downloads on Android/iOS and about 2,000 daily active users before moving on to Lands Horizon.",
+      "Contributed to a mobile game that reached 100,000+ Android downloads during my time there, with about 2,000 daily active users, before I left.",
       "Go backend for real-time multiplayer: client prediction and room servers integrated with Unity, handling player movement and map data.",
       "Tuned NoSQL performance with indexing and sharding for faster queries and better scalability.",
       "RESTful CRUD APIs in Go, microservices, load balancing, and NGINX deployment on in-office servers.",
@@ -156,6 +163,7 @@ export const roles: Role[] = [
   },
   {
     id: "connectos",
+    type: "Full-time",
     company: "Connect OS",
     title: "Junior Software Engineer, Front End",
     period: "Jan 2021 – Nov 2022",
@@ -163,14 +171,15 @@ export const roles: Role[] = [
     summary: "Reports, i18n and an e-commerce ring builder.",
     bullets: [
       "Built reports for several modules, including payments, visitors and inspectors.",
-      "Added internationalization (i18n) for multilingual support and designed a UI/UX job flow that generates about $700 a day in cash flow for the company.",
+      "Added internationalization (i18n) for multilingual support and designed a UI/UX job flow that the company estimated at about $700 a day in cash flow.",
       "Developed a live website for choosing and buying rings by size, color and style, with Stripe payments and a mailing system for order fulfillment.",
     ],
   },
   {
     id: "rp",
+    type: "Part-time",
     company: "RP INNOTECH",
-    title: "Software Developer Engineer (Part-time)",
+    title: "Software Developer Engineer",
     period: "Oct 2020 – Nov 2021",
 
     summary: "CMS/POS with Ruby on Rails and disaster-risk education games.",
@@ -218,12 +227,9 @@ export const publication =
 /** Skills used in the marquee, grouped. */
 export const skillGroups = [
   {
-    label: "Backend",
+    label: "Production core",
     items: [
       "Go",
-      "Hertz",
-      "Uber Fx",
-      "Bun ORM",
       "Rust",
       "TypeScript",
       "PostgreSQL",
@@ -231,17 +237,18 @@ export const skillGroups = [
       "Kafka",
       "Kubernetes",
       "Docker",
-      "NGINX",
-      "Asynq",
     ],
   },
   {
-    label: "Platforms",
+    label: "Also used in production",
     items: [
-      "Auth0",
-      "SAP Gigya",
-      "Zuora",
-      "Salesforce CPQ",
+      "Hertz",
+      "Uber Fx",
+      "Bun ORM",
+      "NGINX",
+      "Asynq",
+      "gRPC",
+      "REST",
       "OpenTelemetry",
       "Grafana",
       "Datadog",
@@ -249,12 +256,14 @@ export const skillGroups = [
       "Snyk",
       "PASETO",
       "MinIO / S3",
-      "gRPC",
-      "REST",
+      "Auth0",
+      "SAP Gigya",
+      "Zuora",
+      "Salesforce CPQ",
     ],
   },
   {
-    label: "AI / ML",
+    label: "AI / ML (contract and research)",
     items: [
       "LangChain",
       "LangGraph",

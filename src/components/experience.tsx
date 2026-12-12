@@ -18,7 +18,10 @@ export function Experience() {
                 <article className="group rounded-md border border-border bg-card/40 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-wave-light/70 hover:bg-card/70 max-[360px]:p-3 sm:p-5">
                   <header className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="text-lg font-semibold">{role.title}</h3>
-                    <p className="font-mono text-xs text-muted-foreground">{role.period}</p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {role.type ? `${role.type} · ` : ""}
+                      {role.period}
+                    </p>
                   </header>
                   <p className="text-sm text-link">{role.company}</p>
                   {role.location && (
