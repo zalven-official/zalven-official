@@ -53,6 +53,14 @@ export const faq: { q: string; a: string }[] = [
     a: "Yes. He has tutored and mentored students from New Era University, OLFU, AMA, Isabela State University and the University of Makati on research and coding interviews, and has been a guest speaker on version control, machine learning and agentic workflows.",
   },
   {
+    q: "Can he design and build a production-grade backend on his own?",
+    a: "Yes. At Lands Horizon he owned the API, infrastructure as code, system architecture and database design of an enterprise-grade codebase of about 500,000 lines of code, from design through deployment, for cooperative banks with 20+ branches.",
+  },
+  {
+    q: "Can he lead technical decisions and mentor engineers?",
+    a: "Yes. He was tech lead and team lead for about 10 people at Lands Horizon, made the architecture decisions, and has mentored students and engineers (see the mentorship section).",
+  },
+  {
     q: "Can his work be verified?",
     a: "Most of his client and company projects are private under NDAs, so what is public here is the product-level detail he is allowed to share, plus his open-source work such as pdf-engine. Employment records are available privately on request.",
   },
@@ -139,6 +147,7 @@ export const roles: Role[] = [
       "Stepped down as tech lead in May 2026 and handed the work over; the company is still running and I have advised the team since.",
       "Led a team of about 10: 3 backend engineers (including me), 3 frontend, 2 marketing, 1 finance/accounting, plus operations and IT.",
       "Personally owned the API, infrastructure as code, system architecture, database design and product design flow. Frontend was handled by the other co-founders. I was admin of the core repositories; the other engineers were maintainers.",
+      "Designed and implemented the backend of an enterprise-grade codebase of about 500,000 lines of code.",
       "Used by 5+ cooperative banks across more than 20 branches in the Philippines. Active day-to-day users are about 1% of the registered members, mostly accountants and branch operators. Accounts include deposits, paid-up share capital and loans; loan and emergency-loan accounts are the most active.",
       "Built what cooperatives asked for after talking to them and their clients: water billing, POS, general ledger and financial statements, reports, loans and memberships. Trained our marketing and accounting teams.",
       "Shipped in monthly cycles, with a week of testing, bug bashing and regression checks on old bugs in staging before going live.",
