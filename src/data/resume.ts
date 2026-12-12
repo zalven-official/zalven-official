@@ -30,7 +30,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What is Lands Horizon?",
-    a: "Lands Horizon is the company Zalven founded and led as lead architect from November 2020 to May 2026. Its cooperative digital banking platform grew to nearly 100,000 registered cooperative members after the three co-founders raised ₱2,000,000 (Philippine pesos) from investors, with a Go banking engine built for ACID compliance, plus Rust libraries and an OpenTelemetry-based observability stack.",
+    a: "Lands Horizon is the company Zalven founded and led as lead architect and tech lead from November 2020 to May 2026, and has advised the team since. Its cooperative digital banking platform grew to nearly 100,000 registered cooperative members after the three co-founders raised ₱2,000,000 (Philippine pesos) from investors, with a Go banking engine built for ACID compliance, plus Rust libraries and an OpenTelemetry-based observability stack.",
   },
   {
     q: "What is pdf-engine?",
@@ -121,7 +121,7 @@ export const roles: Role[] = [
     location: "Quezon City, PH",
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
-      "Handed Lands Horizon over in May 2026; the company is still running.",
+      "Stepped down as tech lead in May 2026 and handed the work over; the company is still running and I have advised the team since.",
       "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders and used for team and operations. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut infrastructure cost by 50% across the whole architecture (compute, data requests and storage, including file compression) while scaling to thousands of transactions, by reducing architecture usage and moving to custom services, with SQL analysis, zero-copy data, Debezium, cursor-based query optimization, ParadeDB and CQRS for separate read and write paths.",
