@@ -45,11 +45,15 @@ export function Contact() {
         <SocialLinks />
       </Reveal>
 
+      <p data-curse className="mt-8 font-display text-2xl text-white/90">
+        Zalven
+      </p>
+
       <a
         href="#/vault"
         aria-label="Private documents (password required)"
         title="Private"
-        className="mx-auto mt-8 flex w-fit rounded-full p-2 text-muted-foreground transition-colors hover:bg-wave/40 hover:text-foreground"
+        className="mx-auto mt-3 flex w-fit rounded-full p-2 text-muted-foreground transition-colors hover:bg-wave/40 hover:text-foreground"
       >
         <Lock aria-hidden className="size-4" />
       </a>

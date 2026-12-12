@@ -1,5 +1,6 @@
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { Contact } from "@/components/contact";
+import { Curse } from "@/components/curse";
 import { Faq } from "@/components/faq";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
@@ -22,6 +23,7 @@ export function App() {
       <Starfield />
       <Nav />
       <ModeToggle />
+      <Curse />
       <Hero />
 
       {/* Soft landing: the hero's black hill fades into the page so there is no hard seam */}

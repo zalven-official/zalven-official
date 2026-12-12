@@ -35,6 +35,7 @@ export function Hero() {
 
       <h1
         aria-label="Zalven"
+        data-curse
         className="my-2 flex font-display text-[clamp(4.25rem,15vw,10.5rem)] leading-[0.95] drop-shadow-[0_0_32px_rgba(140,196,230,0.4)]"
       >
         {"ZALVEN".split("").map((ch, i) => (
@@ -57,8 +58,8 @@ export function Hero() {
       </div>
 
       <p className="mt-4 max-w-xl animate-rise text-sm text-balance text-muted-foreground [animation-delay:1.3s] sm:text-base">
-        Founder of Lands Horizon. Built a digital banking platform for ~200K users with billions of
-        ledgers
+        Founder of Lands Horizon. Built a digital banking platform for ~100K registered members
+        across 20+ branches
       </p>
 
       <div className="mt-7 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:1.5s]">
