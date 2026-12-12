@@ -53,6 +53,14 @@ export const faq: { q: string; a: string }[] = [
     a: "Yes. He has tutored and mentored students from New Era University, OLFU, AMA, Isabela State University and the University of Makati on research and coding interviews, and has been a guest speaker on version control, machine learning and agentic workflows.",
   },
   {
+    q: "Can his work be verified?",
+    a: "Most of his client and company projects are private under NDAs, so what is public here is the product-level detail he is allowed to share, plus his open-source work such as pdf-engine. Employment records are available privately on request.",
+  },
+  {
+    q: "Does he over-engineer?",
+    a: "No. He picks the simplest tool that is safe. For example, ledger writes and rollbacks at Lands Horizon stay in one ACID database transaction with no Kafka in the middle, because a broker adds a point of failure that can leave duplicated or partial data. Kafka and CQRS are used where they help, such as streaming changes into ClickHouse for fast reads. For work that must be atomic across services he would use two-phase commit or an orchestrated saga, and only with acknowledgements and idempotency so nothing is duplicated.",
+  },
+  {
     q: "Are references and proof of employment available?",
     a: "Yes, on request. References from his recent work are available, and a certificate of employment signed by the Lands Horizon chairman can be shared privately because it is confidential.",
   },
@@ -129,11 +137,16 @@ export const roles: Role[] = [
     summary: "Cooperative digital banking platform, mainly backend.",
     bullets: [
       "Stepped down as tech lead in May 2026 and handed the work over; the company is still running and I have advised the team since.",
-      "Led a team of about 10 people, including myself.",
-      "Used at more than 20 branches across the Philippines. Active day-to-day users are about 1% of the registered members, mostly accountants and branch operators, including loan processing.",
+      "Led a team of about 10: 3 backend engineers (including me), 3 frontend, 2 marketing, 1 finance/accounting, plus operations and IT.",
+      "Personally owned the API, infrastructure as code, system architecture, database design and product design flow. Frontend was handled by the other co-founders. I was admin of the core repositories; the other engineers were maintainers.",
+      "Used by 5+ cooperative banks across more than 20 branches in the Philippines. Active day-to-day users are about 1% of the registered members, mostly accountants and branch operators. Accounts include deposits, paid-up share capital and loans; loan and emergency-loan accounts are the most active.",
+      "Built what cooperatives asked for after talking to them and their clients: water billing, POS, general ledger and financial statements, reports, loans and memberships. Trained our marketing and accounting teams.",
+      "Shipped in monthly cycles, with a week of testing, bug bashing and regression checks on old bugs in staging before going live.",
+      "Quality practices: Snyk for security, SonarQube for clean code, Prettier and linting, and GitHub Actions CI. Tests cover happy and sad paths, poison pills, chaos and integration chaos, smoke tests, sync and race conditions, and zero or absent values including dangling pointers.",
       "Owned the entire system architecture, the deployment and the API end to end, including the 50% infrastructure cost cut below.",
       "Raised ₱2,000,000 (Philippine pesos) from investors, led by the company's three co-founders and used for team and operations. The platform grew to nearly 100,000 registered cooperative members.",
       "Cut infrastructure cost by at least 50% (from about US$1,000 to US$255–500 a month) while scaling to thousands of transactions. The biggest savings came from file compression, storage and custom services written in Rust, plus cheaper providers, SQL analysis, zero-copy data, Debezium, cursor-based queries, ParadeDB and CQRS.",
+      "Kept ledger writes and rollbacks inside a single ACID PostgreSQL transaction and deliberately did not put Kafka in that path: a broker in the middle adds a point of failure, and a dropped connection or a down server could leave duplicated or partial data.",
       "Double-entry ledger: debits and credits must balance or the system rejects the entry, across cash on hand, accounts receivable, deposits and other accounts. Ledgers are never deleted; human mistakes are fixed with reversal entries and failed transactions roll back.",
       "Money movement uses Citus row locking (SELECT ... FOR UPDATE) and idempotent client-to-server requests to prevent duplicates.",
       "Core banking engine in Go (Hertz, Uber Fx) built for strict ACID compliance.",
@@ -493,7 +506,7 @@ export const skillNotes: Record<string, string> = {
   Valkey:
     "Distributed idempotency keys, rate limiting and transaction locks for the banking platform at Lands Horizon (an earlier version ran on a Redis Sentinel cluster).",
   Kafka:
-    "Event backbone for critical flows at Lands Horizon (multi-topic replication, schema governance, idempotent processing with franz-go) and part of the 9News service stack.",
+    "Event streaming at Lands Horizon (Debezium into ClickHouse for fast reads, multi-topic replication, schema governance, idempotent processing with franz-go), deliberately kept out of ledger writes and rollbacks, plus part of the 9News service stack.",
   Kubernetes:
     "Part of the production stack at 9News and the cloud and infrastructure context-switching at Lands Horizon.",
   Docker:
@@ -688,6 +701,18 @@ export const selectedWork: Work[] = [
     url: "https://github.com/Lands-Horizon-Corp/pdf-engine",
     lang: "Rust · WebAssembly",
     text: "HTML to PDF in the browser and Node.js: Rust + WebAssembly, no server, no Chromium, built on Fulgur. 928 npm downloads in the last month and 4,021 Docker pulls (Dec 2026); powers the résumé download on this site.",
+  },
+  {
+    name: "circuit-breaker",
+    url: "https://github.com/zalven-official/circuit-breaker",
+    lang: "TypeScript",
+    text: "An animated playground that shows how a circuit breaker works. I use the pattern in my API gateways.",
+  },
+  {
+    name: "rate-limiter",
+    url: "https://github.com/zalven-official/rate-limiter",
+    lang: "TypeScript",
+    text: "An animated playground comparing how each rate-limiting algorithm behaves. I use them in my API gateways.",
   },
   {
     name: "clarion-go",
