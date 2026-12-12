@@ -1,0 +1,20 @@
+# Vault key service. Deploy from this folder: bunx wrangler deploy
+name = "vault-key"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# only these sites may call the service from a browser
+ALLOWED_ORIGINS = "https://zalven-official.github.io,http://localhost:5173"
+
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limiter"]
+
+# VAULT_PEPPER is a secret, never put it here: bunx wrangler secret put VAULT_PEPPER

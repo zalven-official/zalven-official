@@ -25,5 +25,9 @@ dist-ssr
 
 # secret vault: plaintext + password never go in git
 private/
+
+# key service local state and secrets
+.wrangler/
+.dev.vars
 src/assets/Job Requirements/
 src/assets/signature_1.png

@@ -16,6 +16,9 @@ import {
   type VaultData,
   type VaultFile,
   type VaultItem,
+  type Attempts,
+  UnlockError,
+  attemptStatus,
   expiryLabel,
   loadFile,
   unlock,
@@ -221,6 +224,36 @@ export function VaultPage() {
   const [data, setData] = useState<VaultData | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [left, setLeft] = useState<number | null>(null);
+  const [lockedUntil, setLockedUntil] = useState(0);
+  const [now, setNow] = useState(Date.now);
+  const wait = Math.max(0, Math.ceil((lockedUntil - now) / 1000));
+  const locked = data === null;
+
+  function applyAttempts({ remaining, retryAfter }: Attempts) {
+    const time = Date.now();
+    setNow(time);
+    setLeft(remaining);
+    setLockedUntil(time + retryAfter * 1000);
+  }
+
+  // the server remembers attempts, so a reload comes back to the same countdown
+  useEffect(() => {
+    if (locked) void attemptStatus().then((a) => a && applyAttempts(a));
+  }, [locked]);
+
+  useEffect(() => {
+    if (!lockedUntil) return;
+    const t = setInterval(() => {
+      const time = Date.now();
+      setNow(time);
+      if (time < lockedUntil) return;
+      setLockedUntil(0);
+      setLeft(null);
+      setError("");
+    }, 250);
+    return () => clearInterval(t);
+  }, [lockedUntil]);
 
   useEffect(() => {
     document.title = "Private";
@@ -239,16 +272,22 @@ export function VaultPage() {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy || wait > 0) return;
     const input = e.currentTarget.elements.namedItem("password") as HTMLInputElement;
     setBusy(true);
     setError("");
     try {
       setData(await unlock(input.value));
     } catch (err) {
+      const reason = err instanceof UnlockError ? err.message : "";
+      if (err instanceof UnlockError && err.attempts) applyAttempts(err.attempts);
       setError(
-        err instanceof Error && err.message === "unavailable"
-          ? "Nothing is published here yet."
-          : "Wrong password.",
+        {
+          unavailable: "Nothing is published here yet.",
+          offline: "Cannot reach the unlock service. Try again later.",
+          limited: "Too many attempts.",
+          wrong: "Wrong password.",
+        }[reason] ?? "Something went wrong.",
       );
     } finally {
       input.value = "";
@@ -279,13 +318,20 @@ export function VaultPage() {
               {error}
             </p>
           )}
+          {left !== null && (
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              {wait > 0
+                ? "No attempts left."
+                : `${left} ${left === 1 ? "attempt" : "attempts"} left this minute.`}
+            </p>
+          )}
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || wait > 0}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-wave px-4 py-2 font-medium hover:bg-wave-light/40 disabled:opacity-70"
           >
             {busy && <Loader2 aria-hidden className="size-4 animate-spin" />}
-            {busy ? "Unlocking…" : "Unlock"}
+            {busy ? "Unlocking…" : wait > 0 ? `Try again in ${wait}s` : "Unlock"}
           </button>
           <BackLink className="justify-center" />
         </form>

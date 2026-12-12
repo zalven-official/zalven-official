@@ -11,6 +11,8 @@ const VaultPage = lazy(() =>
 
 // the hidden page lives at #/vault and is not linked from anywhere
 const isVault = location.hash === "#/vault";
+// a CSP meta tag cannot forbid framing, so refuse to show the password form inside a frame
+const framed = window.self !== window.top;
 // switching between the site and the vault re-renders from scratch
 let wasVault = isVault;
 window.addEventListener("hashchange", () => {
@@ -21,7 +23,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Suspense fallback={null}>
       {isVault ? (
-        <VaultPage />
+        framed ? null : (
+          <VaultPage />
+        )
       ) : (
         <ModeProvider>
           <App />

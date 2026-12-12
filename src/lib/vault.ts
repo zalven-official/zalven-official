@@ -34,27 +34,82 @@ export interface VaultData {
 
 const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-/** Fetches the encrypted blob and decrypts it in the browser. Throws on a wrong password. */
+const toB64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+
+/** Key service that rate limits password guesses (see worker/). Empty for password-only builds. */
+const KEY_URL = (import.meta.env.VITE_VAULT_KEY_URL ?? "").replace(/\/$/, "");
+
+export interface Attempts {
+  remaining: number;
+  /** seconds until another attempt is allowed */
+  retryAfter: number;
+}
+
+export class UnlockError extends Error {
+  attempts?: Attempts;
+
+  constructor(reason: "unavailable" | "offline" | "limited" | "wrong", attempts?: Attempts) {
+    super(reason);
+    this.attempts = attempts;
+  }
+}
+
+/** Attempts left according to the server, so a reload shows the same lockout. Null if unknown. */
+export async function attemptStatus(): Promise<Attempts | null> {
+  if (!KEY_URL) return null;
+  try {
+    const res = await fetch(`${KEY_URL}/status`, { cache: "no-store" });
+    return res.ok ? ((await res.json()) as Attempts) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Trades the password-derived value for the real key. Counts as one attempt. */
+async function serverKey(proof: Uint8Array): Promise<Attempts & { key: string }> {
+  const res = await fetch(`${KEY_URL}/unlock`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ proof: toB64(proof) }),
+    cache: "no-store",
+  }).catch(() => null);
+  if (res?.status === 429) throw new UnlockError("limited", (await res.json()) as Attempts);
+  if (!res?.ok) throw new UnlockError("offline");
+  return (await res.json()) as Attempts & { key: string };
+}
+
+/** Fetches the encrypted blob and decrypts it in the browser. Throws UnlockError. */
 export async function unlock(password: string): Promise<VaultData> {
   const res = await fetch(`${import.meta.env.BASE_URL}vault.enc.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error("unavailable");
-  const { iter, salt, iv, ct } = await res.json();
+  if (!res.ok) throw new UnlockError("unavailable");
+  const { v, iter, salt, iv, ct } = await res.json();
   const material = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
     "PBKDF2",
     false,
-    ["deriveKey"],
+    ["deriveBits"],
   );
-  const key = await crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: b64(salt), iterations: iter, hash: "SHA-256" },
-    material,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["decrypt"],
+  let raw = new Uint8Array(
+    await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: b64(salt), iterations: iter, hash: "SHA-256" },
+      material,
+      256,
+    ),
   );
-  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv) }, key, b64(ct));
-  return JSON.parse(new TextDecoder().decode(plain)) as VaultData;
+  let attempts: Attempts | undefined;
+  if (v === 2) {
+    const server = await serverKey(raw);
+    attempts = { remaining: server.remaining, retryAfter: server.retryAfter };
+    raw = b64(server.key);
+  }
+  try {
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv) }, key, b64(ct));
+    return JSON.parse(new TextDecoder().decode(plain)) as VaultData;
+  } catch {
+    throw new UnlockError("wrong", attempts);
+  }
 }
 
 /** Fetches one encrypted scan (iv || ciphertext || tag) and decrypts it with its own key. */

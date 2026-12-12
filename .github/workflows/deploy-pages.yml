@@ -29,6 +29,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
       - run: bun run typecheck
       - run: bunx vp lint
       - run: bunx vp build
@@ -36,6 +37,9 @@ jobs:
           # secret page: encrypted at build time, plaintext never lives in the repo
           VAULT_DATA: ${{ secrets.VAULT_DATA }}
           VAULT_PASSWORD: ${{ secrets.VAULT_PASSWORD }}
+          # rate limited key service (worker/); set both or neither
+          VAULT_PEPPER: ${{ secrets.VAULT_PEPPER }}
+          VITE_VAULT_KEY_URL: ${{ vars.VAULT_KEY_URL }}
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
