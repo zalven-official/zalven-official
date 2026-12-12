@@ -12,7 +12,14 @@ import {
 import { type FormEvent, useEffect, useState } from "react";
 
 import { CountryFlag, VaultIcon } from "@/lib/vault-icons";
-import { type VaultData, type VaultFile, type VaultItem, loadFile, unlock } from "@/lib/vault";
+import {
+  type VaultData,
+  type VaultFile,
+  type VaultItem,
+  expiryLabel,
+  loadFile,
+  unlock,
+} from "@/lib/vault";
 
 const AUTO_LOCK_MS = 5 * 60_000;
 
@@ -104,7 +111,8 @@ function BackLink({ className }: { className?: string }) {
 function VaultRow({ item: it }: { item: VaultItem }) {
   const [open, setOpen] = useState(false);
   const expandable = Boolean(it.files?.length || it.links?.length || it.note || it.qr);
-  const expired = it.expiry?.toLowerCase().includes("expired");
+  const expiry = it.expiry ? expiryLabel(it.expiry) : "";
+  const expired = /expired/i.test(expiry);
   const head = (
     <span className="flex min-w-0 items-start gap-3">
       <VaultIcon name={it.icon} className="mt-0.5 size-5 shrink-0 text-white/80" />
@@ -116,10 +124,10 @@ function VaultRow({ item: it }: { item: VaultItem }) {
             — {it.flag && <CountryFlag code={it.flag} />} {it.value}
           </span>
         )}
-        {it.expiry && (
+        {expiry && (
           <span className={`text-sm ${expired ? "text-red-400" : "text-emerald-400"}`}>
             {" "}
-            · expiry — {it.expiry}
+            · expiry — {expiry}
           </span>
         )}
       </span>

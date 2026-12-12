@@ -1,3 +1,10 @@
+/** Expiry text with "(expired)" appended automatically once its date has passed. */
+export function expiryLabel(expiry: string): string {
+  if (/expired/i.test(expiry)) return expiry;
+  const t = Date.parse(expiry);
+  return Number.isNaN(t) || t >= Date.now() ? expiry : `${expiry} (expired)`;
+}
+
 export interface VaultFile {
   id: string;
   key: string;

@@ -1,4 +1,4 @@
-import { type VaultData, loadBlob } from "@/lib/vault";
+import { type VaultData, expiryLabel, loadBlob } from "@/lib/vault";
 
 const TEMPLATE = /* html */ `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{{ name }}: Requirements</title>
@@ -125,7 +125,7 @@ export async function downloadVaultPdf(data: VaultData) {
                 .map((i) => ({
                   label: i.label,
                   value: i.flag ? `(PH) ${i.value ?? ""}` : (i.value ?? ""),
-                  expiry: i.expiry ?? "",
+                  expiry: i.expiry ? expiryLabel(i.expiry) : "",
                   note: i.note ?? "",
                 })),
             })),
